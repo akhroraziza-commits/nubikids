@@ -1,0 +1,123 @@
+(() => {
+  const C = window.NUBI || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const som = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+  const HANGER = '<svg viewBox="0 0 64 64" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 22v-3a5 5 0 1 0-5-5"/><path d="M32 22 6 42a4 4 0 0 0 2.5 7h47A4 4 0 0 0 58 42L32 22z"/></svg>';
+
+  let products = [], cat = "Hammasi", cart = [];
+  try { cart = JSON.parse(localStorage.getItem("nubi_cart") || "[]"); } catch (e) {}
+  const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
+  const find = id => products.find(p => p.id === id);
+  const badge = () => {
+    const n = cart.reduce((s, i) => s + i.qty, 0);
+    $("cartCount").textContent = n; $("cartCount").hidden = !n;
+  };
+
+  function chips() {
+    const cats = ["Hammasi", ...new Set(products.map(p => p.category).filter(Boolean))];
+    $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  }
+  function grid() {
+    const list = products.filter(p => cat === "Hammasi" || p.category === cat)
+      .sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
+    $("grid").innerHTML = list.length ? list.map(p => `
+      <button class="card${p.sold ? " is-sold" : ""}" data-id="${esc(p.id)}">
+        <div class="ph">${p.photos && p.photos[0] ? `<img loading="lazy" src="${esc(p.photos[0])}" alt="${esc(p.name)}">` : HANGER}
+          ${p.sold ? '<span class="badge sold">Sotildi</span>' : p.old_price > p.price ? `<span class="badge">−${Math.round(100 - p.price / p.old_price * 100)}%</span>` : ""}
+        </div>
+        <div class="info"><h3>${esc(p.name)}</h3>
+          <div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>
+          ${p.sizes && p.sizes.length ? `<div class="sizes-mini">O'lcham: ${esc(p.sizes.join(", "))}</div>` : ""}
+        </div>
+      </button>`).join("") : '<p class="empty">Hozircha tovar yo\'q.</p>';
+  }
+
+  function openProduct(id) {
+    const p = find(id); if (!p) return;
+    let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
+    const needSize = p.sizes && p.sizes.length > 0;
+    const draw = () => {
+      $("pdBody").innerHTML = `
+        <button class="x" data-close aria-label="Yopish">×</button>
+        <div class="gal">${p.photos && p.photos.length ? p.photos.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}">`).join("") : `<div>${HANGER}</div>`}</div>
+        <div class="sheet-in">
+          <h2>${esc(p.name)}</h2>
+          <div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>
+          ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}">${esc(s)}</button>`).join("")}</div>` : ""}
+          <button class="cta" id="addBtn" ${p.sold || (needSize && !size) ? "disabled" : ""}>${p.sold ? "Sotilgan" : needSize && !size ? "Avval o'lchamni tanlang" : "Savatga qo'shish"}</button>
+        </div>`;
+    };
+    draw();
+    $("pdBody").onclick = e => {
+      const s = e.target.closest("[data-s]");
+      if (s) { size = s.dataset.s; draw(); return; }
+      if (e.target.closest("#addBtn")) {
+        const it = cart.find(i => i.id === p.id && i.size === (size || ""));
+        it ? it.qty++ : cart.push({ id: p.id, size: size || "", qty: 1 });
+        save(); $("pd").close(); openCart();
+      }
+    };
+    $("pd").showModal();
+  }
+
+  function openCart() {
+    cart = cart.filter(i => find(i.id) && !find(i.id).sold);
+    const total = cart.reduce((s, i) => s + find(i.id).price * i.qty, 0);
+    $("cdBody").innerHTML = `
+      <button class="x" data-close aria-label="Yopish">×</button>
+      <div class="sheet-in"><h2>Savatcha</h2>
+      ${cart.length ? cart.map((i, n) => { const p = find(i.id); return `
+        <div class="row">
+          ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
+          <div><b>${esc(p.name)}</b><small>${i.size ? "O'lcham " + esc(i.size) + " · " : ""}${som(p.price)}</small></div>
+          <div class="qty"><button data-q="-1" data-n="${n}" aria-label="Kamaytirish">−</button><b>${i.qty}</b><button data-q="1" data-n="${n}" aria-label="Ko'paytirish">+</button></div>
+        </div>`; }).join("") + `
+        <div class="total"><span>Jami</span><span>${som(total)}</span></div>
+        <div class="lbl">Manzil yoki izoh (ixtiyoriy)</div>
+        <textarea id="note" placeholder="Masalan: Chilonzor 5-kvartal, kechki payt"></textarea>
+        <button class="cta tg" id="orderBtn">Telegram orqali zakaz berish</button>
+        <p class="desc" style="font-size:13px">Tugmani bossangiz Telegram ochiladi va tayyor zakaz matni yoziladi — faqat «Yuborish»ni bosasiz.</p>`
+        : '<p class="desc">Savatcha bo\'sh. Yoqqan kiyimni tanlang.</p>'}
+      </div>`;
+    save();
+    if (!$("cd").open) $("cd").showModal();
+  }
+  $("cdBody").onclick = e => {
+    const q = e.target.closest("[data-q]");
+    if (q) {
+      const i = cart[+q.dataset.n]; i.qty += +q.dataset.q;
+      if (i.qty < 1) cart.splice(+q.dataset.n, 1);
+      openCart(); return;
+    }
+    if (e.target.closest("#orderBtn")) {
+      const lines = cart.map((i, n) => { const p = find(i.id); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}`; });
+      const total = cart.reduce((s, i) => s + find(i.id).price * i.qty, 0);
+      const note = $("note").value.trim();
+      const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytidan zakaz:\n\n${lines.join("\n")}\n\nJami: ${som(total)}${note ? "\n\nManzil/izoh: " + note : ""}`;
+      const url = C.telegram
+        ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}`
+        : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
+  };
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
+    else if (e.target.tagName === "DIALOG") e.target.close();
+    const c = e.target.closest(".chip"); if (c) { cat = c.dataset.c; chips(); grid(); }
+    const card = e.target.closest(".card"); if (card) openProduct(card.dataset.id);
+  });
+  $("cartBtn").onclick = openCart;
+
+  $("footDelivery").textContent = C.delivery || "";
+  $("footLinks").innerHTML = [
+    C.telegram && `<a href="https://t.me/${esc(C.telegram)}">Telegram</a>`,
+    C.instagram && `<a href="https://instagram.com/${esc(C.instagram)}">Instagram</a>`,
+    C.phone && `<a href="tel:${esc(C.phone.replace(/[^+\d]/g, ""))}">${esc(C.phone)}</a>`
+  ].filter(Boolean).join("");
+
+  fetch("products.json?t=" + Date.now()).then(r => r.json()).then(d => { products = d; chips(); grid(); badge(); })
+    .catch(() => { $("grid").innerHTML = '<p class="empty">Tovarlarni yuklab bo\'lmadi. Sahifani yangilang.</p>'; });
+})();

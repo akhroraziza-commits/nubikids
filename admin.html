@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nubikids — boshqaruv</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap{max-width:640px;margin:0 auto;padding:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .acts button,.ghost{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+  .danger{color:#c0392b}
+  #msg{position:sticky;bottom:10px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin-top:10px}
+  #msg:empty{display:none}
+  .prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .prev div{position:relative}
+  .prev img{width:64px;height:80px;object-fit:cover;border-radius:10px;display:block}
+  .prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;line-height:1}
+  .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="./">nubi<span>kids</span></a><button class="ghost" id="logout" hidden>Chiqish</button></header>
+<div class="wrap">
+
+  <div class="box" id="gate" hidden>
+    <h2>Kirish</h2>
+    <p class="hint">Kalit bir marta kiritiladi va faqat shu telefonda saqlanadi.</p>
+    <label for="tok">Kalit</label>
+    <input class="inp" id="tok" type="password" autocomplete="off">
+    <button class="cta" id="tokSave">Kirish</button>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="box">
+      <h2 id="formTitle">Yangi tovar</h2>
+      <label for="fName">Nomi</label>
+      <input class="inp" id="fName" placeholder="Masalan: Qizlar ko'ylagi, gulli">
+      <div class="two">
+        <div><label for="fPrice">Narxi (so'm)</label><input class="inp" id="fPrice" inputmode="numeric" placeholder="180000"></div>
+        <div><label for="fOld">Eski narx (ixtiyoriy)</label><input class="inp" id="fOld" inputmode="numeric"></div>
+      </div>
+      <label for="fCat">Kategoriya</label>
+      <input class="inp" id="fCat" list="cats" placeholder="Qizlar / O'g'il bolalar / Chaqaloqlar">
+      <datalist id="cats"></datalist>
+      <label for="fSizes">O'lchamlar (vergul bilan)</label>
+      <input class="inp" id="fSizes" placeholder="92, 98, 104">
+      <label for="fDesc">Tavsif (ixtiyoriy)</label>
+      <textarea id="fDesc" placeholder="Matosi, mavsumi, rangi…"></textarea>
+      <label for="fPhotos">Suratlar</label>
+      <input id="fPhotos" type="file" accept="image/*" multiple>
+      <div class="prev" id="prev"></div>
+      <button class="cta" id="saveBtn">Saytga qo'shish</button>
+      <button class="ghost" id="cancelBtn" hidden style="margin-top:8px;width:100%">Bekor qilish</button>
+    </div>
+    <div class="box"><h2>Tovarlar</h2><div id="list"><p class="hint">Yuklanmoqda…</p></div></div>
+    <p class="hint">O'zgarish saytda 1–2 daqiqada ko'rinadi.</p>
+  </div>
+  <div id="msg" role="status"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const R = (window.NUBI || {}).repo || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const som = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+  const API = `https://api.github.com/repos/${R.owner}/${R.name}/contents/`;
+  let token = ""; try { token = localStorage.getItem("nubi_token") || ""; } catch (e) {}
+  let products = [], editId = null, photos = [];   // photos: [{url}] mavjud yoki [{b64, preview}] yangi
+  const say = t => { $("msg").textContent = t; };
+
+  async function gh(path, opt = {}) {
+    const r = await fetch(API + path + (opt.method ? "" : `?ref=${R.branch}&t=${Date.now()}`), {
+      ...opt, headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" }
+    });
+    if (r.status === 401 || r.status === 403) throw new Error("Kalit noto'g'ri yoki muddati tugagan.");
+    if (!r.ok && r.status !== 404) throw new Error("Xato: " + r.status);
+    return r.status === 404 ? null : r.json();
+  }
+  const b64e = s => btoa(unescape(encodeURIComponent(s)));
+  const b64d = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ""))));
+  const put = (path, content, sha, message) => gh(path, { method: "PUT", body: JSON.stringify({ message, content, sha: sha || undefined, branch: R.branch }) });
+
+  async function load() {
+    const f = await gh("products.json");
+    products = f ? JSON.parse(b64d(f.content)) : [];
+    return f ? f.sha : null;
+  }
+  // Har yozishdan oldin eng yangi holatni olib, ustiga o'zgartirish kiritamiz.
+  async function commit(change, message) {
+    const sha = await load();
+    change(products);
+    await put("products.json", b64e(JSON.stringify(products, null, 1)), sha, message);
+    render();
+  }
+
+  function render() {
+    $("cats").innerHTML = [...new Set(products.map(p => p.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
+    $("list").innerHTML = products.length ? products.map(p => `
+      <div class="row">
+        ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
+        <div><b>${esc(p.name)}</b><small>${som(p.price)}${p.sold ? " · SOTILDI" : ""}</small>
+          <div class="acts">
+            <button data-a="edit" data-id="${esc(p.id)}">Tahrirlash</button>
+            <button data-a="sold" data-id="${esc(p.id)}">${p.sold ? "Sotuvga qaytarish" : "Sotildi"}</button>
+            <button data-a="del" data-id="${esc(p.id)}" class="danger">O'chirish</button>
+          </div></div><span></span>
+      </div>`).join("") : '<p class="hint">Hali tovar yo\'q.</p>';
+  }
+  function drawPrev() {
+    $("prev").innerHTML = photos.map((p, i) => `<div><img src="${esc(p.preview || p.url)}" alt=""><button data-rm="${i}" aria-label="Olib tashlash">×</button></div>`).join("");
+  }
+  function resetForm() {
+    editId = null; photos = [];
+    ["fName", "fPrice", "fOld", "fCat", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = "");
+    $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
+  }
+
+  // Suratni telefonda kichraytiramiz (uzun tomoni 1200px, JPEG).
+  const shrink = file => new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const d = c.toDataURL("image/jpeg", .82); ok({ b64: d.split(",")[1], preview: d });
+    };
+    img.onerror = () => no(new Error("Suratni o'qib bo'lmadi")); img.src = u;
+  });
+  $("fPhotos").onchange = async e => {
+    for (const f of e.target.files) { try { photos.push(await shrink(f)); } catch (err) { say(err.message); } }
+    e.target.value = ""; drawPrev();
+  };
+  $("prev").onclick = e => { const b = e.target.closest("[data-rm]"); if (b) { photos.splice(+b.dataset.rm, 1); drawPrev(); } };
+
+  $("saveBtn").onclick = async () => {
+    const name = $("fName").value.trim(), price = parseInt($("fPrice").value.replace(/\D/g, ""), 10);
+    if (!name || !price) return say("Nomi va narxini yozing.");
+    const btn = $("saveBtn"); btn.disabled = true;
+    try {
+      const id = editId || "p" + Date.now().toString(36);
+      const urls = [];
+      for (let i = 0; i < photos.length; i++) {
+        if (photos[i].url) { urls.push(photos[i].url); continue; }
+        say(`Surat yuklanmoqda ${i + 1}/${photos.length}…`);
+        const path = `img/${id}-${Date.now().toString(36)}${i}.jpg`;
+        await put(path, photos[i].b64, null, "surat: " + name);
+        urls.push(path);
+      }
+      say("Saqlanmoqda…");
+      const item = {
+        id, name, price, old_price: parseInt($("fOld").value.replace(/\D/g, ""), 10) || undefined,
+        category: $("fCat").value.trim(), sizes: $("fSizes").value.split(/[,;]+/).map(s => s.trim()).filter(Boolean),
+        desc: $("fDesc").value.trim(), photos: urls
+      };
+      await commit(list => {
+        const i = list.findIndex(p => p.id === id);
+        if (i >= 0) list[i] = { ...item, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
+      }, (editId ? "tahrir: " : "yangi: ") + name);
+      resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
+    } catch (err) { say(err.message); }
+    btn.disabled = false;
+  };
+  $("cancelBtn").onclick = resetForm;
+
+  $("list").onclick = async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    const p = products.find(x => x.id === b.dataset.id); if (!p) return;
+    if (b.dataset.a === "edit") {
+      editId = p.id; photos = (p.photos || []).map(url => ({ url }));
+      $("fName").value = p.name; $("fPrice").value = p.price; $("fOld").value = p.old_price || "";
+      $("fCat").value = p.category || ""; $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
+      $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
+      drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
+    }
+    if (b.dataset.a === "del" && !confirm(`«${p.name}» o'chirilsinmi?`)) return;
+    try {
+      say("Saqlanmoqda…");
+      await commit(list => {
+        const i = list.findIndex(x => x.id === p.id); if (i < 0) return;
+        b.dataset.a === "del" ? list.splice(i, 1) : (list[i].sold = !list[i].sold);
+      }, (b.dataset.a === "del" ? "o'chirildi: " : "holat: ") + p.name);
+      say("Tayyor.");
+    } catch (err) { say(err.message); }
+  };
+
+  async function start() {
+    if (!R.owner) { say("Sayt hali GitHub'ga ulanmagan (config.js → repo.owner)."); return; }
+    if (!token) { $("gate").hidden = false; $("panel").hidden = true; return; }
+    try { await load(); $("gate").hidden = true; $("panel").hidden = false; $("logout").hidden = false; render(); say(""); }
+    catch (err) { say(err.message); $("gate").hidden = false; $("panel").hidden = true; }
+  }
+  $("tokSave").onclick = () => { token = $("tok").value.trim(); try { localStorage.setItem("nubi_token", token); } catch (e) {} $("tok").value = ""; start(); };
+  $("logout").onclick = () => { try { localStorage.removeItem("nubi_token"); } catch (e) {} token = ""; location.reload(); };
+  start();
+})();
+</script>
+</body>
+</html>

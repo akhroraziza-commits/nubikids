@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nubikids — bolalar kiyimi</title>
+<meta name="description" content="Nubikids — chaqaloqlar va bolalar uchun sifatli kiyimlar. Telegram orqali zakaz, yetkazib berish.">
+<meta name="theme-color" content="#fff7ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">nubi<span>kids</span></a>
+  <button class="cart-btn" id="cartBtn" aria-label="Savatcha">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    Savatcha <b id="cartCount" hidden>0</b>
+  </button>
+</header>
+
+<section class="hero">
+  <h1>Bolajonlar uchun <em>yumshoq</em> va chiroyli kiyimlar</h1>
+  <p id="heroText">Tanlang, savatga soling va Telegram orqali zakaz bering.</p>
+</section>
+
+<nav class="chips" id="chips" aria-label="Kategoriyalar"></nav>
+<main class="grid" id="grid"><p class="empty">Yuklanmoqda…</p></main>
+
+<footer class="foot">
+  <div class="logo">nubi<span>kids</span></div>
+  <p id="footDelivery"></p>
+  <p id="footLinks"></p>
+</footer>
+
+<dialog id="pd" class="sheet"><div id="pdBody"></div></dialog>
+<dialog id="cd" class="sheet"><div id="cdBody"></div></dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
