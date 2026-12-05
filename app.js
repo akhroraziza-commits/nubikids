@@ -5,6 +5,7 @@
   const som = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
   const HANGER = '<svg viewBox="0 0 64 64" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 22v-3a5 5 0 1 0-5-5"/><path d="M32 22 6 42a4 4 0 0 0 2.5 7h47A4 4 0 0 0 58 42L32 22z"/></svg>';
 
+  const SOON = "Yo'lda";
   let products = [], cat = "Hammasi", cart = [];
   try { cart = JSON.parse(localStorage.getItem("nubi_cart") || "[]"); } catch (e) {}
   const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
@@ -15,44 +16,55 @@
   };
 
   function chips() {
-    const cats = ["Hammasi", ...new Set(products.map(p => p.category).filter(Boolean))];
+    const cats = ["Hammasi", ...new Set(products.filter(p => !p.soon).map(p => p.category).filter(Boolean))];
+    if (products.some(p => p.soon)) cats.push(SOON);
     $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   }
-  function grid() {
-    const list = products.filter(p => cat === "Hammasi" || p.category === cat)
-      .sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
-    $("grid").innerHTML = list.length ? list.map(p => `
+  const card = p => `
       <button class="card${p.sold ? " is-sold" : ""}" data-id="${esc(p.id)}">
         <div class="ph">${p.photos && p.photos[0] ? `<img loading="lazy" src="${esc(p.photos[0])}" alt="${esc(p.name)}">` : HANGER}
-          ${p.sold ? '<span class="badge sold">Sotildi</span>' : p.old_price > p.price ? `<span class="badge">−${Math.round(100 - p.price / p.old_price * 100)}%</span>` : ""}
+          ${p.soon ? '<span class="badge soon">Yo\'lda</span>' : p.sold ? '<span class="badge sold">Sotildi</span>' : p.old_price > p.price ? `<span class="badge">−${Math.round(100 - p.price / p.old_price * 100)}%</span>` : ""}
         </div>
         <div class="info"><h3>${esc(p.name)}</h3>
-          <div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>
+          ${p.soon ? '<div class="price soon">Tez kunda</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
           ${p.sizes && p.sizes.length ? `<div class="sizes-mini">O'lcham: ${esc(p.sizes.join(", "))}</div>` : ""}
         </div>
-      </button>`).join("") : '<p class="empty">Hozircha tovar yo\'q.</p>';
+      </button>`;
+  function grid() {
+    const soon = products.filter(p => p.soon);
+    const list = cat === SOON ? [] : products.filter(p => !p.soon && (cat === "Hammasi" || p.category === cat))
+      .sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
+    let h = list.map(card).join("");
+    if ((cat === SOON || cat === "Hammasi") && soon.length)
+      h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
+    $("grid").innerHTML = h || '<p class="empty">Hozircha tovar yo\'q.</p>';
   }
 
   function openProduct(id) {
     const p = find(id); if (!p) return;
     let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
-    const needSize = p.sizes && p.sizes.length > 0;
+    const needSize = !p.soon && p.sizes && p.sizes.length > 0;
     const draw = () => {
       $("pdBody").innerHTML = `
         <button class="x" data-close aria-label="Yopish">×</button>
-        <div class="gal">${p.photos && p.photos.length ? p.photos.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}">`).join("") : `<div>${HANGER}</div>`}</div>
+        <div class="gal${p.soon ? " fit" : ""}">${p.photos && p.photos.length ? p.photos.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}">`).join("") : `<div>${HANGER}</div>`}</div>
         <div class="sheet-in">
           <h2>${esc(p.name)}</h2>
-          <div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>
+          ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
           ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}">${esc(s)}</button>`).join("")}</div>` : ""}
-          <button class="cta" id="addBtn" ${p.sold || (needSize && !size) ? "disabled" : ""}>${p.sold ? "Sotilgan" : needSize && !size ? "Avval o'lchamni tanlang" : "Savatga qo'shish"}</button>
+          ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${p.sold || (needSize && !size) ? "disabled" : ""}>${p.sold ? "Sotilgan" : needSize && !size ? "Avval o'lchamni tanlang" : "Savatga qo'shish"}</button>`}
         </div>`;
     };
     draw();
     $("pdBody").onclick = e => {
       const s = e.target.closest("[data-s]");
       if (s) { size = s.dataset.s; draw(); return; }
+      if (e.target.closest("#askBtn")) {
+        const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}» qachon keladi va narxi qancha bo'ladi?`;
+        window.open(C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}` : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        return;
+      }
       if (e.target.closest("#addBtn")) {
         const it = cart.find(i => i.id === p.id && i.size === (size || ""));
         it ? it.qty++ : cart.push({ id: p.id, size: size || "", qty: 1 });
@@ -63,7 +75,7 @@
   }
 
   function openCart() {
-    cart = cart.filter(i => find(i.id) && !find(i.id).sold);
+    cart = cart.filter(i => find(i.id) && !find(i.id).sold && !find(i.id).soon);
     const total = cart.reduce((s, i) => s + find(i.id).price * i.qty, 0);
     $("cdBody").innerHTML = `
       <button class="x" data-close aria-label="Yopish">×</button>

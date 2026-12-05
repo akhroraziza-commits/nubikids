@@ -80,3 +80,12 @@ textarea{min-height:70px;resize:vertical}
 .foot a{color:var(--ink);font-weight:700;margin:0 8px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+.badge.soon{background:#3b6fd9}
+.price.soon{color:#3b6fd9}
+.sec{grid-column:1/-1;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.sec h2{font-size:26px}
+.sec p{color:var(--muted);margin:4px 0 0}
+.gal.fit>img{object-fit:contain;background:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;margin:12px 0 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#f3f7ff}
+.chk input{width:20px;height:20px}
