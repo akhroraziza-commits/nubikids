@@ -5,7 +5,7 @@
   const som = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
   const HANGER = '<svg viewBox="0 0 64 64" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 22v-3a5 5 0 1 0-5-5"/><path d="M32 22 6 42a4 4 0 0 0 2.5 7h47A4 4 0 0 0 58 42L32 22z"/></svg>';
 
-  const SOON = "Yo'lda";
+  const SOON = "Yo'lda", SOLD = "Sotildi";
   let products = [], cat = "Hammasi", cart = [];
   try { cart = JSON.parse(localStorage.getItem("nubi_cart") || "[]"); } catch (e) {}
   const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
@@ -16,8 +16,9 @@
   };
 
   function chips() {
-    const cats = ["Hammasi", ...new Set(products.filter(p => !p.soon).map(p => p.category).filter(Boolean))];
+    const cats = ["Hammasi", ...new Set(products.filter(p => !p.soon && !p.sold).map(p => p.category).filter(Boolean))];
     if (products.some(p => p.soon)) cats.push(SOON);
+    if (products.some(p => p.sold && !p.soon)) cats.push(SOLD);
     $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   }
   const card = p => `
@@ -31,12 +32,13 @@
         </div>
       </button>`;
   function grid() {
-    const soon = products.filter(p => p.soon);
-    const list = cat === SOON ? [] : products.filter(p => !p.soon && (cat === "Hammasi" || p.category === cat))
-      .sort((a, b) => (a.sold ? 1 : 0) - (b.sold ? 1 : 0));
+    const soon = products.filter(p => p.soon), sold = products.filter(p => p.sold && !p.soon);
+    const list = cat === SOON || cat === SOLD ? [] : products.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || p.category === cat));
     let h = list.map(card).join("");
     if ((cat === SOON || cat === "Hammasi") && soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
+    if ((cat === SOLD || cat === "Hammasi") && sold.length)
+      h += `<div class="sec"><h2>Sotildi</h2><p>Bu kiyimlar sotib bo'lingan.</p></div>` + sold.map(card).join("");
     $("grid").innerHTML = h || '<p class="empty">Hozircha tovar yo\'q.</p>';
   }
 
@@ -47,7 +49,7 @@
     const draw = () => {
       $("pdBody").innerHTML = `
         <button class="x" data-close aria-label="Yopish">×</button>
-        <div class="gal${p.soon ? " fit" : ""}">${p.photos && p.photos.length ? p.photos.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}">`).join("") : `<div>${HANGER}</div>`}</div>
+        <div class="gal${p.soon ? " fit" : ""}">${p.photos && p.photos.length ? p.photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>
         <div class="sheet-in">
           <h2>${esc(p.name)}</h2>
           ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
@@ -58,6 +60,8 @@
     };
     draw();
     $("pdBody").onclick = e => {
+      const z = e.target.closest("[data-zoom]");
+      if (z) { zoom(p.photos, +z.dataset.zoom); return; }
       const s = e.target.closest("[data-s]");
       if (s) { size = s.dataset.s; draw(); return; }
       if (e.target.closest("#askBtn")) {
@@ -72,6 +76,19 @@
       }
     };
     $("pd").showModal();
+  }
+
+  // Suratni to'liq ekranda ko'rsatish (chapga-o'ngga surib almashtiriladi).
+  function zoom(photos, i) {
+    if (!$("lb")) document.body.insertAdjacentHTML("beforeend", '<dialog id="lb" class="lb"><div id="lbBody"></div></dialog>');
+    $("lbBody").innerHTML = `<button class="x" data-close aria-label="Yopish">×</button>
+      <div class="lb-track">${photos.map(u => `<div><img src="${esc(u)}" alt=""></div>`).join("")}</div>
+      ${photos.length > 1 ? `<div class="lb-n"><span id="lbN">${i + 1}</span> / ${photos.length}</div>` : ""}`;
+    $("lb").showModal();
+    const t = $("lbBody").querySelector(".lb-track");
+    t.scrollLeft = t.clientWidth * i;
+    t.onscroll = () => { const n = $("lbN"); if (n) n.textContent = Math.round(t.scrollLeft / t.clientWidth) + 1; };
+    t.onclick = e => { if (e.target.tagName !== "IMG") $("lb").close(); };
   }
 
   function openCart() {
