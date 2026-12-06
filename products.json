@@ -1,5 +1,23 @@
 [
  {
+  "id": "pmxc27fyd",
+  "name": "Tu Baby 🇬🇧",
+  "price": 0,
+  "soon": true,
+  "category": "",
+  "sizes": [
+   "3-6",
+   "6-9",
+   "9-12"
+  ],
+  "desc": "100% paxta",
+  "photos": [
+   "img/pmxc27fyd-mxc27fyf0.jpg",
+   "img/pmxc27fyd-mxc27htj1.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "pmxbpba82",
   "name": "H&M original shapka",
   "price": 95000,
