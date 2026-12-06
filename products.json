@@ -1,5 +1,20 @@
 [
  {
+  "id": "pmxbpba82",
+  "name": "H&M original shapka",
+  "price": 95000,
+  "category": "Qizlar ogil bolalar",
+  "sizes": [
+   "1",
+   "5-6 yosh"
+  ],
+  "desc": "",
+  "photos": [
+   "img/pmxbpba82-mxbpba830.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "pmxboshq9",
   "name": "H&M original. Vetrovka ichi nachosli qizlaga",
   "price": 230000,
