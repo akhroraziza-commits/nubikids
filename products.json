@@ -1,5 +1,20 @@
 [
  {
+  "id": "pmxboshq9",
+  "name": "H&M original. Vetrovka ichi nachosli qizlaga",
+  "price": 230000,
+  "category": "Qizlar",
+  "sizes": [
+   "3-4 yosh"
+  ],
+  "desc": "Plashovka material, ichi nachosli. Kapishonkasi echiladi",
+  "photos": [
+   "img/pmxboshq9-mxboshq90.jpg",
+   "img/pmxboshq9-mxbosjjc1.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "pmxbob4ju",
   "name": "George originla. Mayka",
   "price": 30000,
