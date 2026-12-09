@@ -1,5 +1,19 @@
 [
  {
+  "id": "pmxfytx99",
+  "name": "H&M naski",
+  "price": 15000,
+  "category": "Qizlar ogil bolalar",
+  "sizes": [
+   "2-3 yosh. 22-24 razmer oyoq"
+  ],
+  "desc": "Donasi 15mindan",
+  "photos": [
+   "img/pmxfytx99-mxfytx990.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "pmxfxzqzl",
   "name": "H&M шуба😍",
   "price": 280000,
