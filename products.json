@@ -1,5 +1,21 @@
 [
  {
+  "id": "pmxfxzqzl",
+  "name": "H&M шуба😍",
+  "price": 280000,
+  "category": "Qizlar",
+  "sizes": [
+   "2-4 йош"
+  ],
+  "desc": "",
+  "photos": [
+   "img/pmxfxzqzl-mxfxzqzl0.jpg",
+   "img/pmxfxzqzl-mxfxzszu1.jpg",
+   "img/pmxfxzqzl-mxfxzuz12.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "pmxc27fyd",
   "name": "Tu Baby 🇬🇧",
   "price": 0,
