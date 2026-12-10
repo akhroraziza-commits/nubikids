@@ -1,35 +1,5 @@
 [
  {
-  "id": "pmxfytx99",
-  "name": "H&M naski",
-  "price": 15000,
-  "category": "Qizlar ogil bolalar",
-  "sizes": [
-   "2-3 yosh. 22-24 razmer oyoq"
-  ],
-  "desc": "Donasi 15mindan",
-  "photos": [
-   "img/pmxfytx99-mxfytx990.jpg"
-  ],
-  "sold": false
- },
- {
-  "id": "pmxfxzqzl",
-  "name": "H&M шуба😍",
-  "price": 280000,
-  "category": "Qizlar",
-  "sizes": [
-   "2-4 йош"
-  ],
-  "desc": "",
-  "photos": [
-   "img/pmxfxzqzl-mxfxzqzl0.jpg",
-   "img/pmxfxzqzl-mxfxzszu1.jpg",
-   "img/pmxfxzqzl-mxfxzuz12.jpg"
-  ],
-  "sold": false
- },
- {
   "id": "ptubodi1",
   "name": "Uzun yengli bodi, 5 talik to'plam (pushti-ko'k)",
   "brand": "Tu Baby 🇬🇧",
@@ -121,6 +91,36 @@
   "photos": [
    "img/tu-bodi-kok.jpg",
    "img/pmxc27fyd-mxc27htj1.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "pmxfytx99",
+  "name": "H&M naski",
+  "price": 15000,
+  "category": "Qizlar ogil bolalar",
+  "sizes": [
+   "2-3 yosh. 22-24 razmer oyoq"
+  ],
+  "desc": "Donasi 15mindan",
+  "photos": [
+   "img/pmxfytx99-mxfytx990.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "pmxfxzqzl",
+  "name": "H&M шуба😍",
+  "price": 280000,
+  "category": "Qizlar",
+  "sizes": [
+   "2-4 йош"
+  ],
+  "desc": "",
+  "photos": [
+   "img/pmxfxzqzl-mxfxzqzl0.jpg",
+   "img/pmxfxzqzl-mxfxzszu1.jpg",
+   "img/pmxfxzqzl-mxfxzuz12.jpg"
   ],
   "sold": false
  },
