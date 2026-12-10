@@ -22,7 +22,45 @@
   "photos": [
    "img/tu-bodi-pushti.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "pieces": [
+   {
+    "id": "pushti-yolli",
+    "name": "Pushti yo'l-yo'l",
+    "photo": "img/tu-bodi-pushti-pushti-yolli.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "oq",
+    "name": "Oq",
+    "photo": "img/tu-bodi-pushti-oq.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "pushti",
+    "name": "Pushti",
+    "photo": "img/tu-bodi-pushti-pushti.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "kok",
+    "name": "Ko'k",
+    "photo": "img/tu-bodi-pushti-kok.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "kok-yolli",
+    "name": "Ko'k yo'l-yo'l",
+    "photo": "img/tu-bodi-pushti-kok-yolli.jpg",
+    "price": 0,
+    "soldSizes": []
+   }
+  ],
+  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin."
  },
  {
   "id": "ptuslip1",
@@ -46,7 +84,23 @@
   "photos": [
    "img/tu-peter-rabbit.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "pieces": [
+   {
+    "id": "qizil",
+    "name": "To'q qizil",
+    "photo": "img/tu-peter-rabbit-qizil.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "gulli",
+    "name": "Mayda gulli",
+    "photo": "img/tu-peter-rabbit-gulli.jpg",
+    "price": 0,
+    "soldSizes": []
+   }
+  ]
  },
  {
   "id": "ptuslip2",
@@ -92,7 +146,45 @@
    "img/tu-bodi-kok.jpg",
    "img/pmxc27fyd-mxc27htj1.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "pieces": [
+   {
+    "id": "toqkok-yulduz",
+    "name": "To'q ko'k yulduzli",
+    "photo": "img/tu-bodi-kok-toqkok-yulduz.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "sutrang",
+    "name": "Sutrang",
+    "photo": "img/tu-bodi-kok-sutrang.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "yolli",
+    "name": "Ko'k yo'l-yo'l",
+    "photo": "img/tu-bodi-kok-yolli.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "toqkok",
+    "name": "To'q ko'k",
+    "photo": "img/tu-bodi-kok-toqkok.jpg",
+    "price": 0,
+    "soldSizes": []
+   },
+   {
+    "id": "havorang-yulduz",
+    "name": "Havorang yulduzli",
+    "photo": "img/tu-bodi-kok-havorang-yulduz.jpg",
+    "price": 0,
+    "soldSizes": []
+   }
+  ],
+  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin."
  },
  {
   "id": "pmxfytx99",

@@ -11,6 +11,11 @@
   try { cart = JSON.parse(localStorage.getItem("nubi_cart") || "[]"); } catch (e) {}
   const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
   const find = id => products.find(p => p.id === id);
+  const gone = window.nubiGone, soldOut = window.nubiSoldOut;
+  const pieceOf = (p, id) => (p.pieces || []).find(x => x.id === id);
+  const pieceSold = (pc, s) => (pc.soldSizes || []).includes(s || "");
+  // To'plam faqat shu yoshda hech bir donasi sotilmagan bo'lsa butun sotiladi.
+  const setFree = (p, s) => !(p.pieces || []).some(pc => pieceSold(pc, s));
   const badge = () => {
     const n = cart.reduce((s, i) => s + i.qty, 0);
     $("cartCount").textContent = n; $("cartCount").hidden = !n;
@@ -52,10 +57,15 @@
   }
 
   function chips() {
-    const used = new Set(products.filter(p => !p.soon && !p.sold).flatMap(nubiCats));
+    const used = new Set(products.filter(p => !p.soon && !gone(p)).flatMap(nubiCats));
     const cats = ["Hammasi", ...(C.cats || []), ...[...used].filter(c => !(C.cats || []).includes(c)), SOON];
     $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   }
+  const cardPrice = p => {
+    const each = (p.pieces || []).filter(pc => pc.price > 0 && !soldOut(p, pc)).map(pc => pc.price);
+    if (each.length) return `<div class="price">Donasi ${som(Math.min(...each))}${Math.max(...each) > Math.min(...each) ? "dan" : ""}</div>`;
+    return `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`;
+  };
   const card = p => `
       <button class="card${p.sold ? " is-sold" : ""}" data-id="${esc(p.id)}">
         <div class="ph">${p.photos && p.photos[0] ? `<img loading="lazy" src="${esc(p.photos[0])}" alt="${esc(p.name)}">` : HANGER}
@@ -63,14 +73,15 @@
           ${p.brand ? `<span class="brand-tag">${esc(p.brand)}</span>` : ""}
         </div>
         <div class="info"><h3>${esc(p.name)}</h3>
-          ${p.soon ? '<div class="price soon">Tez kunda</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
+          ${p.soon ? '<div class="price soon">Tez kunda</div>' : cardPrice(p)}
+          ${p.pieces && p.pieces.length ? '<div class="sizes-mini">Donalab ham sotiladi</div>' : ""}
           ${p.sizes && p.sizes.length ? `<div class="sizes-mini">O'lcham: ${esc(p.sizes.join(", "))}</div>` : ""}
         </div>
       </button>`;
   function grid() {
     const q = $("q").value, found = products.filter(p => matches(p, q));
-    const soon = found.filter(p => p.soon && !p.sold && (cat === "Hammasi" || cat === SOON || nubiCats(p).includes(cat)));
-    const list = cat === SOON ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
+    const soon = found.filter(p => p.soon && !gone(p) && (cat === "Hammasi" || cat === SOON || nubiCats(p).includes(cat)));
+    const list = cat === SOON ? [] : found.filter(p => !p.soon && !gone(p) && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
     if (soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
@@ -79,35 +90,57 @@
 
   function openProduct(id) {
     const p = find(id); if (!p) return;
+    const pieces = p.pieces || [];
+    // piece = null bo'lsa butun to'plam tanlangan.
+    let piece = pieces.length && !p.soon && !p.price ? pieces.find(x => x.price > 0 && !soldOut(p, x)) || null : null;
     let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
     const needSize = !p.soon && p.sizes && p.sizes.length > 0;
+    const free = s => piece ? !pieceSold(piece, s) : setFree(p, s);
+    const shown = () => piece ? [piece.photo] : (p.photos || []);
+    const option = (pc, photo, name, price, off) => `<button data-pc="${esc(pc)}" aria-pressed="${(piece ? piece.id : "") === pc}" ${off ? "disabled" : ""}>
+        <img src="${esc(photo)}" alt=""><b>${esc(name)}</b><small>${off ? "Sotildi" : p.soon ? "Tez kunda" : price ? som(price) : "—"}</small></button>`;
     const draw = () => {
+      if (size && !free(size)) size = null;
+      const price = piece ? piece.price : p.price;
+      const noSize = needSize && !size;
+      const left = needSize ? p.sizes.some(free) : free("");
+      const blocked = p.sold || !price || !left || noSize;
+      const label = p.sold || !left ? (piece ? "Sotilgan" : "To'plam butun qolmagan, donasini tanlang") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
+      const photos = shown();
       $("pdBody").innerHTML = `
         <button class="x" data-close aria-label="Yopish">×</button>
-        <div class="gal${p.soon ? " fit" : ""}">${p.photos && p.photos.length ? p.photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>
+        <div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>
         <div class="sheet-in">
           ${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}
-          <h2>${esc(p.name)}</h2>
-          ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
+          <h2>${esc(p.name)}${piece ? " — " + esc(piece.name) : ""}</h2>
+          ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : price ? `<div class="price">${som(price)}${!piece && p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>` : ""}
+          ${pieces.length ? `<div class="lbl">To'plam yoki donasini tanlang</div><div class="pieces">
+            ${p.soon || p.price ? option("", (p.photos || [])[0] || "", "To'plam", p.price, false) : ""}
+            ${pieces.map(x => option(x.id, x.photo, x.name, x.price, soldOut(p, x))).join("")}</div>
+            ${p.pieceNote ? `<p class="desc" style="font-size:13px">${esc(p.pieceNote)}</p>` : ""}` : ""}
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
-          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}">${esc(s)}</button>`).join("")}</div>` : ""}
-          ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${p.sold || (needSize && !size) ? "disabled" : ""}>${p.sold ? "Sotilgan" : needSize && !size ? "Avval o'lchamni tanlang" : "Savatga qo'shish"}</button>`}
+          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${free(s) ? "" : "disabled"}>${esc(s)}</button>`).join("")}</div>` : ""}
+          ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${blocked ? "disabled" : ""}>${label}</button>`}
         </div>`;
     };
     draw();
     $("pdBody").onclick = e => {
       const z = e.target.closest("[data-zoom]");
-      if (z) { zoom(p.photos, +z.dataset.zoom); return; }
+      if (z) { zoom(shown(), +z.dataset.zoom); return; }
+      const pc = e.target.closest("[data-pc]");
+      if (pc) { piece = pieceOf(p, pc.dataset.pc) || null; draw(); return; }
       const s = e.target.closest("[data-s]");
       if (s) { size = s.dataset.s; draw(); return; }
       if (e.target.closest("#askBtn")) {
-        const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}» qachon keladi va narxi qancha bo'ladi?`;
+        const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}${piece ? " — " + piece.name : ""}» qachon keladi va narxi qancha bo'ladi?`;
         window.open(C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}` : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         return;
       }
       if (e.target.closest("#addBtn")) {
-        const it = cart.find(i => i.id === p.id && i.size === (size || ""));
-        it ? it.qty++ : cart.push({ id: p.id, size: size || "", qty: 1 });
+        const key = piece ? piece.id : "";
+        const it = cart.find(i => i.id === p.id && i.size === (size || "") && (i.piece || "") === key);
+        if (!it) cart.push({ id: p.id, size: size || "", piece: key, qty: 1 });
+        else if (!pieces.length) it.qty++;
         save(); $("pd").close(); openCart();
       }
     };
@@ -127,15 +160,26 @@
     t.onclick = e => { if (e.target.tagName !== "IMG") $("lb").close(); };
   }
 
+  // Savatdagi qator: butun tovar yoki to'plamning bitta donasi.
+  function line(i) {
+    const p = find(i.id), pc = i.piece ? pieceOf(p, i.piece) : null;
+    return pc ? { name: `${p.name} — ${pc.name}`, price: pc.price, photo: pc.photo }
+              : { name: p.name, price: p.price, photo: p.photos && p.photos[0] };
+  }
+
   function openCart() {
-    cart = cart.filter(i => find(i.id) && !find(i.id).sold && !find(i.id).soon);
-    const total = cart.reduce((s, i) => s + find(i.id).price * i.qty, 0);
+    cart = cart.filter(i => {
+      const p = find(i.id); if (!p || p.soon || gone(p)) return false;
+      if (!i.piece) return p.price > 0 && setFree(p, i.size);
+      const pc = pieceOf(p, i.piece); return !!pc && pc.price > 0 && !pieceSold(pc, i.size);
+    });
+    const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
     $("cdBody").innerHTML = `
       <button class="x" data-close aria-label="Yopish">×</button>
       <div class="sheet-in"><h2>Savatcha</h2>
-      ${cart.length ? cart.map((i, n) => { const p = find(i.id); return `
+      ${cart.length ? cart.map((i, n) => { const p = line(i); return `
         <div class="row">
-          ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
+          ${p.photo ? `<img class="th" src="${esc(p.photo)}" alt="">` : '<div class="th"></div>'}
           <div><b>${esc(p.name)}</b><small>${i.size ? "O'lcham " + esc(i.size) + " · " : ""}${som(p.price)}</small></div>
           <div class="qty"><button data-q="-1" data-n="${n}" aria-label="Kamaytirish">−</button><b>${i.qty}</b><button data-q="1" data-n="${n}" aria-label="Ko'paytirish">+</button></div>
         </div>`; }).join("") + `
@@ -152,13 +196,16 @@
   $("cdBody").onclick = e => {
     const q = e.target.closest("[data-q]");
     if (q) {
-      const i = cart[+q.dataset.n]; i.qty += +q.dataset.q;
+      const i = cart[+q.dataset.n];
+      // Har rang va o'lchamdan bittadan bor.
+      if (+q.dataset.q > 0 && (find(i.id).pieces || []).length) return;
+      i.qty += +q.dataset.q;
       if (i.qty < 1) cart.splice(+q.dataset.n, 1);
       openCart(); return;
     }
     if (e.target.closest("#orderBtn")) {
-      const lines = cart.map((i, n) => { const p = find(i.id); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}`; });
-      const total = cart.reduce((s, i) => s + find(i.id).price * i.qty, 0);
+      const lines = cart.map((i, n) => { const p = line(i); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}`; });
+      const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
       const note = $("note").value.trim();
       const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytidan zakaz:\n\n${lines.join("\n")}\n\nJami: ${som(total)}${note ? "\n\nManzil/izoh: " + note : ""}`;
       const url = C.telegram

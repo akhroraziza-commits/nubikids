@@ -24,6 +24,11 @@
   .prev img{width:64px;height:80px;object-fit:cover;border-radius:10px;display:block}
   .prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;line-height:1}
   .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .pc{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin-top:8px}
+  .pc img{width:52px;height:52px;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
+  .pc .acts{margin-top:4px}
+  .pc .acts button[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff;text-decoration:line-through}
+  .pc .inp{margin-top:4px}
   .cats label{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;cursor:pointer}
   .brands{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .brands label{margin:0}
@@ -55,6 +60,7 @@
         <label class="chk"><input type="checkbox" id="fSoon"> Yo'lda kelyapti (narxsiz)</label>
       </div>
       <p class="hint" id="soonHint" hidden>Faqat surat (skrinshot) yuklash kifoya. Kelganda «Keldi — narx qo'yish» ni bosasiz.</p>
+      <div id="fPieces"></div>
       <label id="catLbl">Kategoriya (katakchani bosing, bir nechtasini tanlash mumkin)</label>
       <div class="cats" id="fCats" role="group" aria-labelledby="catLbl"></div>
       <label id="brandLbl">Brend (bittasini tanlang)</label>
@@ -110,6 +116,13 @@
     render();
   }
 
+  // To'plam donalari: sotilgan rangning yoshini bosib belgilanadi.
+  function pieceRows(p) {
+    if (!p.pieces || !p.pieces.length) return "";
+    return '<p class="hint">Donasi sotilsa, o\'sha rangning yoshini bosing:</p>' + p.pieces.map(pc => `
+      <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><small><b>${esc(pc.name)}</b>${pc.price ? " · " + som(pc.price) : ""}</small>
+        <div class="acts">${nubiSizes(p).map(s => `<button data-a="piece" data-id="${esc(p.id)}" data-pc="${esc(pc.id)}" data-s="${esc(s)}" aria-pressed="${(pc.soldSizes || []).includes(s)}">${esc(s || "Sotildi")}</button>`).join("")}</div></div></div>`).join("");
+  }
   function render() {
     $("list").innerHTML = products.length ? products.map(p => `
       <div class="row">
@@ -120,14 +133,14 @@
             ${p.soon ? `<button data-a="arrived" data-id="${esc(p.id)}">Keldi — narx qo'yish</button>` : ""}
             <button data-a="sold" data-id="${esc(p.id)}">${p.sold ? "Sotuvga qaytarish" : "Sotildi"}</button>
             <button data-a="del" data-id="${esc(p.id)}" class="danger">O'chirish</button>
-          </div></div><span></span>
+          </div>${pieceRows(p)}</div><span></span>
       </div>`).join("") : '<p class="hint">Hali tovar yo\'q.</p>';
   }
   function drawPrev() {
     $("prev").innerHTML = photos.map((p, i) => `<div><img src="${esc(p.preview || p.url)}" alt=""><button data-rm="${i}" aria-label="Olib tashlash">×</button></div>`).join("");
   }
   function resetForm() {
-    editId = null; photos = []; $("fSoon").checked = false; $("soonHint").hidden = true;
+    editId = null; photos = []; $("fPieces").innerHTML = ""; $("fSoon").checked = false; $("soonHint").hidden = true;
     ["fName", "fPrice", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]); setBrand("");
     $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
   }
@@ -153,7 +166,9 @@
     const soon = $("fSoon").checked;
     const name = $("fName").value.trim() || (soon ? "Yo'lda kelayotgan kiyim" : ""), price = parseInt($("fPrice").value.replace(/\D/g, ""), 10) || 0;
     if (soon && !photos.length) return say("Kamida bitta surat yuklang.");
-    if (!soon && (!name || !price)) return say("Nomi va narxini yozing.");
+    const each = {};
+    $("fPieces").querySelectorAll("[data-pp]").forEach(i => each[i.dataset.pp] = parseInt(i.value.replace(/\D/g, ""), 10) || 0);
+    if (!soon && (!name || (!price && !Object.values(each).some(Boolean)))) return say("Nomi va narxini yozing.");
     if (!soon && !getCats().length) return say("Kategoriyani tanlang.");
     const btn = $("saveBtn"); btn.disabled = true;
     try {
@@ -174,7 +189,9 @@
       };
       await commit(list => {
         const i = list.findIndex(p => p.id === id);
-        if (i >= 0) list[i] = { ...item, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
+        if (i < 0) return list.unshift({ ...item, sold: false });
+        const old = list[i];
+        list[i] = { ...item, sold: old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }
@@ -207,9 +224,25 @@
       $("fSoon").checked = !!p.soon && !arrived; $("soonHint").hidden = !$("fSoon").checked;
       if (arrived) setTimeout(() => $("fPrice").focus(), 400);
       $("fName").value = p.name; $("fPrice").value = p.price || "";
+      $("fPieces").innerHTML = p.pieces && p.pieces.length ? '<label>Donalab narxi (so\'m)</label>' + p.pieces.map(pc => `
+        <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><b>${esc(pc.name)}</b><input class="inp" data-pp="${esc(pc.id)}" inputmode="numeric" value="${pc.price || ""}" placeholder="Shu donasining narxi"></div></div>`).join("") + '<p class="hint">Yuqoridagi «Narxi» butun to\'plam uchun. To\'plam qilib sotmasangiz, bo\'sh qoldiring.</p>' : "";
       setCats(nubiCats(p)); setBrand(p.brand || ""); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
       $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
+    }
+    if (b.dataset.a === "piece") {
+      const { pc, s } = b.dataset;
+      const sell = b.getAttribute("aria-pressed") !== "true";
+      try {
+        say("Saqlanmoqda…"); b.disabled = true;
+        await commit(list => {
+          const x = (list.find(y => y.id === p.id)?.pieces || []).find(y => y.id === pc); if (!x) return;
+          const rest = (x.soldSizes || []).filter(v => v !== s);
+          x.soldSizes = sell ? [...rest, s] : rest;
+        }, (sell ? "sotildi: " : "qaytarildi: ") + p.name);
+        say("Tayyor.");
+      } catch (err) { say(err.message); b.disabled = false; }
+      return;
     }
     if (b.dataset.a === "del" && !confirm(`«${p.name}» o'chirilsinmi?`)) return;
     try {
