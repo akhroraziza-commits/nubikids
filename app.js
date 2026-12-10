@@ -48,7 +48,7 @@
       const want = ages(q.split(/[,;]/)), have = ages(p.sizes || []);
       return want.some(w => have.some(h => overlap(w, h)));
     }
-    return clean([p.name, p.desc, ...(p.sizes || []), ...nubiCats(p)].join(" ")).includes(q);
+    return clean([p.brand, p.name, p.desc, ...(p.sizes || []), ...nubiCats(p)].join(" ")).includes(q);
   }
 
   function chips() {
@@ -61,17 +61,17 @@
         <div class="ph">${p.photos && p.photos[0] ? `<img loading="lazy" src="${esc(p.photos[0])}" alt="${esc(p.name)}">` : HANGER}
           ${p.soon ? '<span class="badge soon">Yo\'lda</span>' : p.sold ? '<span class="badge sold">Sotildi</span>' : p.old_price > p.price ? `<span class="badge">−${Math.round(100 - p.price / p.old_price * 100)}%</span>` : ""}
         </div>
-        <div class="info"><h3>${esc(p.name)}</h3>
+        <div class="info">${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}<h3>${esc(p.name)}</h3>
           ${p.soon ? '<div class="price soon">Tez kunda</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
           ${p.sizes && p.sizes.length ? `<div class="sizes-mini">O'lcham: ${esc(p.sizes.join(", "))}</div>` : ""}
         </div>
       </button>`;
   function grid() {
     const q = $("q").value, found = products.filter(p => matches(p, q));
-    const soon = found.filter(p => p.soon);
+    const soon = found.filter(p => p.soon && (cat === "Hammasi" || cat === SOON || nubiCats(p).includes(cat)));
     const list = cat === SOON ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
-    if ((cat === SOON || cat === "Hammasi") && soon.length)
+    if (soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
     $("grid").innerHTML = h || `<p class="empty">${q.trim() ? "Hech narsa topilmadi." : "Hozircha tovar yo'q."}</p>`;
   }
@@ -85,6 +85,7 @@
         <button class="x" data-close aria-label="Yopish">×</button>
         <div class="gal${p.soon ? " fit" : ""}">${p.photos && p.photos.length ? p.photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>
         <div class="sheet-in">
+          ${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}
           <h2>${esc(p.name)}</h2>
           ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
@@ -174,7 +175,7 @@
   });
   $("cartBtn").onclick = openCart;
   // Qidiruvda yordam: firma va yosh bo'yicha tayyor variantlar.
-  const BRANDS = ["H&M", "Carter's", "Next", "George"];
+  const BRANDS = ["Tu Baby", "H&M", "Carter's", "Next", "George"];
   const AGES = ["0-3 oy", "3-6 oy", "6-12 oy", "1-1,5 yosh", "2-3 yosh", "4-5 yosh"];
   function suggest() {
     const t = $("q").value.trim().toLowerCase();

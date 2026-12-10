@@ -169,7 +169,7 @@
       };
       await commit(list => {
         const i = list.findIndex(p => p.id === id);
-        if (i >= 0) list[i] = { ...item, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
+        if (i >= 0) list[i] = { ...item, brand: list[i].brand, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }

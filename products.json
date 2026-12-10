@@ -30,19 +30,96 @@
   "sold": false
  },
  {
-  "id": "pmxc27fyd",
-  "name": "Tu Baby 🇬🇧",
+  "id": "ptubodi1",
+  "name": "Uzun yengli bodi, 5 talik to'plam (pushti-ko'k)",
+  "brand": "Tu Baby 🇬🇧",
   "price": 0,
   "soon": true,
-  "category": "",
-  "sizes": [
-   "3-6",
-   "6-9",
-   "9-12"
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
   ],
-  "desc": "100% paxta",
+  "sizes": [
+   "3-6 oy",
+   "6-9 oy",
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "To'plamda 5 ta uzun yengli bodi: pushti, oq va ko'k ranglar, bir rangli va yo'l-yo'l.\nYelkasi keng ochiladi, kiydirish oson. Pastida tugmachalari bor, taglik almashtirishga qulay.\nHar kuni kiyishga juda mos.",
   "photos": [
-   "img/pmxc27fyd-mxc27fyf0.jpg",
+   "img/tu-bodi-pushti.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptuslip1",
+  "name": "Peter Rabbit yangi yil slipi, 2 talik",
+  "brand": "Tu Baby 🇬🇧",
+  "price": 0,
+  "soon": true,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6 oy",
+   "6-9 oy",
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "To'plamda 2 ta slip: to'q qizil va mayda gulli sutrang. Peter Rabbit qahramonlari tasviri bilan.\nChiroyli yoqacha, oyoqchalari yopiq, tugmachali.\nBayram suratlari va sovg'a uchun ajoyib tanlov.",
+  "photos": [
+   "img/tu-peter-rabbit.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptuslip2",
+  "name": "\"Eng zo'r sovg'a\" yangi yil slipi",
+  "brand": "Tu Baby 🇬🇧",
+  "price": 0,
+  "soon": true,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "9-12 oy",
+   "12-18 oy"
+  ],
+  "desc": "Qizil-oq katakli bayramona slip. Ko'kragida bantik va \"Best Gift Ever\" yorlig'i bor, bolajon xuddi sovg'adek ko'rinadi.\nOyoqchalari yopiq, yon tomondan tugmalanadi, kiydirish oson.",
+  "photos": [
+   "img/tu-sovga-slip.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "pmxc27fyd",
+  "name": "Uzun yengli bodi, 5 talik to'plam (ko'k)",
+  "brand": "Tu Baby 🇬🇧",
+  "price": 0,
+  "soon": true,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6 oy",
+   "6-9 oy",
+   "9-12 oy"
+  ],
+  "desc": "To'plamda 5 ta uzun yengli bodi: to'q ko'k, havorang va sutrang; yulduzchali, yo'l-yo'l va bir rangli.\n100% paxta. Yelkasi keng ochiladi, pastida tugmachalari bor.\nHar kuni kiyishga juda mos.",
+  "photos": [
+   "img/tu-bodi-kok.jpg",
    "img/pmxc27fyd-mxc27htj1.jpg"
   ],
   "sold": false
