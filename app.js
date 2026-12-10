@@ -224,11 +224,22 @@
   $("cartBtn").onclick = openCart;
   // Qidiruvda yordam: firma va yosh bo'yicha tayyor variantlar.
   const BRANDS = C.brands || [];
-  const AGES = ["0-3 oy", "3-6 oy", "6-12 oy", "1-1,5 yosh", "2-3 yosh", "4-5 yosh"];
+  const AGES = ["0-3 oy", "3-6 oy", "6-12 oy", "1-1,5 yosh", "1,5-2 yosh", "2-3 yosh", "4-5 yosh"];
+  // Yozayotganda chiqadigan hamma yosh variantlari: "1,5" yozilsa "1,5-2 yosh" taklif qilinadi.
+  const TYPED = ["0-3 oy", "3-6 oy", "6-9 oy", "6-12 oy", "9-12 oy", "12-18 oy", "18-24 oy", "24-36 oy",
+    "1-1,5 yosh", "1,5-2 yosh", "2-3 yosh", "2,5-3 yosh", "3-4 yosh", "4-5 yosh", "5-6 yosh", "6-7 yosh", "7-8 yosh"];
+  function ageHints(t) {
+    const num = t.replace(/\./g, ",").replace(/\s+/g, "").replace(/[–—]/g, "-").match(/^[\d,-]+/)[0];
+    const unit = /y|й|ё/.test(t.replace(/oy/g, "")) ? "yosh" : /o|о|м/.test(t) ? "oy" : "";
+    const fits = a => !unit || a.endsWith(unit);
+    // "1,5" yoki "1-" kabi yozilganda son to'liq mos kelishi kerak, "1" yozilganda esa boshlanishi.
+    const start = TYPED.filter(a => fits(a) && a.startsWith(num));
+    return start.length ? start : TYPED.filter(a => fits(a) && a.split(" ")[0].split("-")[1] === num.replace(/[,-]+$/, ""));
+  }
   function suggest() {
     const t = $("q").value.trim().toLowerCase();
     const list = !t ? [...BRANDS, ...AGES]
-      : /^\d/.test(t) ? AGES.filter(a => a.startsWith(t))
+      : /^\d/.test(t) ? ageHints(t)
       : BRANDS.filter(b => b.toLowerCase().replace(/[^a-z]/g, "").startsWith(t.replace(/[^a-z]/g, "") || "?"));
     const show = list.filter(s => s.toLowerCase() !== t);
     $("sug").innerHTML = show.map(s => `<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("");
