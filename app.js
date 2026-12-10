@@ -69,7 +69,7 @@
       </button>`;
   function grid() {
     const q = $("q").value, found = products.filter(p => matches(p, q));
-    const soon = found.filter(p => p.soon && (cat === "Hammasi" || cat === SOON || nubiCats(p).includes(cat)));
+    const soon = found.filter(p => p.soon && !p.sold && (cat === "Hammasi" || cat === SOON || nubiCats(p).includes(cat)));
     const list = cat === SOON ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
     if (soon.length)

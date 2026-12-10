@@ -117,7 +117,8 @@
         <div><b>${esc(p.name)}</b><small>${p.soon ? "YO'LDA" : som(p.price)}${p.sold ? " · SOTILDI" : ""}</small>
           <div class="acts">
             <button data-a="edit" data-id="${esc(p.id)}">Tahrirlash</button>
-            ${p.soon ? `<button data-a="arrived" data-id="${esc(p.id)}">Keldi — narx qo'yish</button>` : `<button data-a="sold" data-id="${esc(p.id)}">${p.sold ? "Sotuvga qaytarish" : "Sotildi"}</button>`}
+            ${p.soon ? `<button data-a="arrived" data-id="${esc(p.id)}">Keldi — narx qo'yish</button>` : ""}
+            <button data-a="sold" data-id="${esc(p.id)}">${p.sold ? "Sotuvga qaytarish" : "Sotildi"}</button>
             <button data-a="del" data-id="${esc(p.id)}" class="danger">O'chirish</button>
           </div></div><span></span>
       </div>`).join("") : '<p class="hint">Hali tovar yo\'q.</p>';
