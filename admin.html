@@ -12,7 +12,8 @@
   .wrap{max-width:640px;margin:0 auto;padding:16px}
   .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
   label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .two .chk{margin:0}
   .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .acts button,.ghost{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
   .danger{color:#c0392b}
@@ -23,6 +24,8 @@
   .prev img{width:64px;height:80px;object-fit:cover;border-radius:10px;display:block}
   .prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;line-height:1}
   .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .cats label{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;cursor:pointer}
+  .cats input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -40,16 +43,15 @@
   <div id="panel" hidden>
     <div class="box">
       <h2 id="formTitle">Yangi tovar</h2>
-      <label class="chk"><input type="checkbox" id="fSoon"> Yo'lda kelyapti (narxsiz)</label>
-      <p class="hint" id="soonHint" hidden>Faqat surat (skrinshot) yuklash kifoya. Kelganda «Keldi — narx qo'yish» ni bosasiz.</p>
       <label for="fName">Nomi</label>
       <input class="inp" id="fName" placeholder="Masalan: Qizlar ko'ylagi, gulli">
       <div class="two">
         <div><label for="fPrice">Narxi (so'm)</label><input class="inp" id="fPrice" inputmode="numeric" placeholder="180000"></div>
-        <div><label for="fOld">Eski narx (ixtiyoriy)</label><input class="inp" id="fOld" inputmode="numeric"></div>
+        <label class="chk"><input type="checkbox" id="fSoon"> Yo'lda kelyapti (narxsiz)</label>
       </div>
-      <label id="catLbl">Kategoriya (mos kelganini bosing, ikkitasini ham tanlash mumkin)</label>
-      <div class="sz" id="fCats" role="group" aria-labelledby="catLbl"></div>
+      <p class="hint" id="soonHint" hidden>Faqat surat (skrinshot) yuklash kifoya. Kelganda «Keldi — narx qo'yish» ni bosasiz.</p>
+      <label id="catLbl">Kategoriya (katakchani bosing, bir nechtasini tanlash mumkin)</label>
+      <div class="cats" id="fCats" role="group" aria-labelledby="catLbl"></div>
       <label for="fSizes">O'lchamlar (vergul bilan)</label>
       <input class="inp" id="fSizes" placeholder="92, 98, 104">
       <label for="fDesc">Tavsif (ixtiyoriy)</label>
@@ -121,7 +123,7 @@
   }
   function resetForm() {
     editId = null; photos = []; $("fSoon").checked = false; $("soonHint").hidden = true;
-    ["fName", "fPrice", "fOld", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]);
+    ["fName", "fPrice", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]);
     $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
   }
 
@@ -161,7 +163,7 @@
       }
       say("Saqlanmoqda…");
       const item = {
-        id, name, price, soon: soon || undefined, old_price: parseInt($("fOld").value.replace(/\D/g, ""), 10) || undefined,
+        id, name, price, soon: soon || undefined,
         category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/[,;]+/).map(s => s.trim()).filter(Boolean),
         desc: $("fDesc").value.trim(), photos: urls
       };
@@ -177,10 +179,9 @@
   // Kategoriya tugmalari: bosilsa tanlanadi, yana bosilsa bekor bo'ladi.
   function setCats(sel) {
     const all = [...new Set([...((window.NUBI || {}).cats || []), ...sel])];
-    $("fCats").innerHTML = all.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${sel.includes(c)}">${esc(c)}</button>`).join("");
+    $("fCats").innerHTML = all.map(c => `<label><input type="checkbox" value="${esc(c)}"${sel.includes(c) ? " checked" : ""}> ${esc(c)}</label>`).join("");
   }
-  const getCats = () => [...$("fCats").querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.c);
-  $("fCats").onclick = e => { const b = e.target.closest("[data-c]"); if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); };
+  const getCats = () => [...$("fCats").querySelectorAll("input:checked")].map(i => i.value);
   setCats([]);
   $("fSoon").onchange = () => { $("soonHint").hidden = !$("fSoon").checked; };
 
@@ -192,7 +193,7 @@
       const arrived = b.dataset.a === "arrived";
       $("fSoon").checked = !!p.soon && !arrived; $("soonHint").hidden = !$("fSoon").checked;
       if (arrived) setTimeout(() => $("fPrice").focus(), 400);
-      $("fName").value = p.name; $("fPrice").value = p.price || ""; $("fOld").value = p.old_price || "";
+      $("fName").value = p.name; $("fPrice").value = p.price || "";
       setCats(nubiCats(p)); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
       $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
