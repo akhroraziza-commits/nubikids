@@ -25,6 +25,8 @@
   .prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;line-height:1}
   .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
   .cats label{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;cursor:pointer}
+  .brands{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .brands label{margin:0}
   .cats input{width:22px;height:22px;margin:0;accent-color:var(--ink)}
 </style>
 </head>
@@ -55,6 +57,8 @@
       <p class="hint" id="soonHint" hidden>Faqat surat (skrinshot) yuklash kifoya. Kelganda «Keldi — narx qo'yish» ni bosasiz.</p>
       <label id="catLbl">Kategoriya (katakchani bosing, bir nechtasini tanlash mumkin)</label>
       <div class="cats" id="fCats" role="group" aria-labelledby="catLbl"></div>
+      <label id="brandLbl">Brend (bittasini tanlang)</label>
+      <div class="cats brands" id="fBrands" role="group" aria-labelledby="brandLbl"></div>
       <label for="fSizes">Yoshi: oy yoki yosh (vergul bilan)</label>
       <input class="inp" id="fSizes" placeholder="12-18 oy, 2-3 yosh">
       <label for="fDesc">Tavsif (ixtiyoriy)</label>
@@ -123,7 +127,7 @@
   }
   function resetForm() {
     editId = null; photos = []; $("fSoon").checked = false; $("soonHint").hidden = true;
-    ["fName", "fPrice", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]);
+    ["fName", "fPrice", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]); setBrand("");
     $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
   }
 
@@ -164,12 +168,12 @@
       say("Saqlanmoqda…");
       const item = {
         id, name, price, soon: soon || undefined,
-        category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/;|(?<!\d),|,(?!5(?!\d))/).map(s => s.trim()).filter(Boolean),
+        brand: getBrand() || undefined, category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/;|(?<!\d),|,(?!5(?!\d))/).map(s => s.trim()).filter(Boolean),
         desc: $("fDesc").value.trim(), photos: urls
       };
       await commit(list => {
         const i = list.findIndex(p => p.id === id);
-        if (i >= 0) list[i] = { ...item, brand: list[i].brand, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
+        if (i >= 0) list[i] = { ...item, sold: list[i].sold }; else list.unshift({ ...item, sold: false });
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }
@@ -183,6 +187,14 @@
   }
   const getCats = () => [...$("fCats").querySelectorAll("input:checked")].map(i => i.value);
   setCats([]);
+  // Brend: bittasi tanlanadi, yana bosilsa bekor bo'ladi.
+  function setBrand(sel) {
+    const all = [...new Set([...((window.NUBI || {}).brands || []), ...(sel ? [sel] : [])])];
+    $("fBrands").innerHTML = all.map(b => `<label><input type="checkbox" value="${esc(b)}"${b === sel ? " checked" : ""}> ${esc(b)}</label>`).join("");
+  }
+  const getBrand = () => $("fBrands").querySelector("input:checked")?.value || "";
+  $("fBrands").onchange = e => { if (e.target.checked) $("fBrands").querySelectorAll("input").forEach(i => i.checked = i === e.target); };
+  setBrand("");
   $("fSoon").onchange = () => { $("soonHint").hidden = !$("fSoon").checked; };
 
   $("list").onclick = async e => {
@@ -194,7 +206,7 @@
       $("fSoon").checked = !!p.soon && !arrived; $("soonHint").hidden = !$("fSoon").checked;
       if (arrived) setTimeout(() => $("fPrice").focus(), 400);
       $("fName").value = p.name; $("fPrice").value = p.price || "";
-      setCats(nubiCats(p)); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
+      setCats(nubiCats(p)); setBrand(p.brand || ""); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
       $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
     }

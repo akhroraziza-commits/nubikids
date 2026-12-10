@@ -2,7 +2,7 @@
  {
   "id": "ptubodi1",
   "name": "Uzun yengli bodi, 5 talik to'plam (pushti-ko'k)",
-  "brand": "Tu Baby 🇬🇧",
+  "brand": "Tu Baby",
   "price": 0,
   "soon": true,
   "category": "Chaqaloqlar",
@@ -27,7 +27,7 @@
  {
   "id": "ptuslip1",
   "name": "Peter Rabbit yangi yil slipi, 2 talik",
-  "brand": "Tu Baby 🇬🇧",
+  "brand": "Tu Baby",
   "price": 0,
   "soon": true,
   "category": "Chaqaloqlar",
@@ -51,7 +51,7 @@
  {
   "id": "ptuslip2",
   "name": "\"Eng zo'r sovg'a\" yangi yil slipi",
-  "brand": "Tu Baby 🇬🇧",
+  "brand": "Tu Baby",
   "price": 0,
   "soon": true,
   "category": "Chaqaloqlar",
@@ -73,7 +73,7 @@
  {
   "id": "pmxc27fyd",
   "name": "Uzun yengli bodi, 5 talik to'plam (ko'k)",
-  "brand": "Tu Baby 🇬🇧",
+  "brand": "Tu Baby",
   "price": 0,
   "soon": true,
   "category": "Chaqaloqlar",
@@ -106,7 +106,8 @@
   "photos": [
    "img/pmxfytx99-mxfytx990.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "H&M"
  },
  {
   "id": "pmxfxzqzl",
@@ -122,7 +123,8 @@
    "img/pmxfxzqzl-mxfxzszu1.jpg",
    "img/pmxfxzqzl-mxfxzuz12.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "H&M"
  },
  {
   "id": "pmxbpba82",
@@ -137,7 +139,8 @@
   "photos": [
    "img/pmxbpba82-mxbpba830.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "H&M"
  },
  {
   "id": "pmxboshq9",
@@ -152,7 +155,8 @@
    "img/pmxboshq9-mxboshq90.jpg",
    "img/pmxboshq9-mxbosjjc1.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "H&M"
  },
  {
   "id": "pmxbob4ju",
@@ -166,7 +170,8 @@
   "photos": [
    "img/pmxbob4ju-mxbob4jw0.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "George"
  },
  {
   "id": "pmxa5g0mr",
@@ -182,7 +187,8 @@
    "img/pmxa5g0mr-mxa5g2ct1.jpg",
    "img/pmxa5g0mr-mxa5g3rs2.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "brand": "H&M"
  },
  {
   "id": "n1",

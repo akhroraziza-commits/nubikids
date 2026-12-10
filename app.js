@@ -60,8 +60,9 @@
       <button class="card${p.sold ? " is-sold" : ""}" data-id="${esc(p.id)}">
         <div class="ph">${p.photos && p.photos[0] ? `<img loading="lazy" src="${esc(p.photos[0])}" alt="${esc(p.name)}">` : HANGER}
           ${p.soon ? '<span class="badge soon">Yo\'lda</span>' : p.sold ? '<span class="badge sold">Sotildi</span>' : p.old_price > p.price ? `<span class="badge">−${Math.round(100 - p.price / p.old_price * 100)}%</span>` : ""}
+          ${p.brand ? `<span class="brand-tag">${esc(p.brand)}</span>` : ""}
         </div>
-        <div class="info">${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}<h3>${esc(p.name)}</h3>
+        <div class="info"><h3>${esc(p.name)}</h3>
           ${p.soon ? '<div class="price soon">Tez kunda</div>' : `<div class="price">${som(p.price)}${p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>`}
           ${p.sizes && p.sizes.length ? `<div class="sizes-mini">O'lcham: ${esc(p.sizes.join(", "))}</div>` : ""}
         </div>
@@ -175,7 +176,7 @@
   });
   $("cartBtn").onclick = openCart;
   // Qidiruvda yordam: firma va yosh bo'yicha tayyor variantlar.
-  const BRANDS = ["Tu Baby", "H&M", "Carter's", "Next", "George"];
+  const BRANDS = C.brands || [];
   const AGES = ["0-3 oy", "3-6 oy", "6-12 oy", "1-1,5 yosh", "2-3 yosh", "4-5 yosh"];
   function suggest() {
     const t = $("q").value.trim().toLowerCase();
