@@ -10,7 +10,7 @@ window.NUBI = {
 };
 
 // Tayyor kategoriyalar (admin sahifada tugma bo'lib chiqadi).
-window.NUBI.cats = ["O'g'il bolalar", "Qizlar", "Chaqaloqlar"];
+window.NUBI.cats = ["Chaqaloqlar", "O'g'il bolalar", "Qizlar"];
 // Tovar qaysi kategoriyalarga tegishli (eski, qo'lda yozilgan nomlarni ham tushunadi).
 window.nubiCats = p => {
   if (Array.isArray(p.cats)) return p.cats;

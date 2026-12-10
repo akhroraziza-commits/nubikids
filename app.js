@@ -6,7 +6,7 @@
   const som = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
   const HANGER = '<svg viewBox="0 0 64 64" fill="none" stroke="#2b2a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 22v-3a5 5 0 1 0-5-5"/><path d="M32 22 6 42a4 4 0 0 0 2.5 7h47A4 4 0 0 0 58 42L32 22z"/></svg>';
 
-  const SOON = "Yo'lda", SOLD = "Sotildi";
+  const SOON = "Yo'lda";
   let products = [], cat = "Hammasi", cart = [];
   try { cart = JSON.parse(localStorage.getItem("nubi_cart") || "[]"); } catch (e) {}
   const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
@@ -53,9 +53,7 @@
 
   function chips() {
     const used = new Set(products.filter(p => !p.soon && !p.sold).flatMap(nubiCats));
-    const cats = ["Hammasi", ...(C.cats || []).filter(c => used.has(c)), ...[...used].filter(c => !(C.cats || []).includes(c))];
-    if (products.some(p => p.soon)) cats.push(SOON);
-    if (products.some(p => p.sold && !p.soon)) cats.push(SOLD);
+    const cats = ["Hammasi", ...(C.cats || []), ...[...used].filter(c => !(C.cats || []).includes(c)), SOON];
     $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   }
   const card = p => `
@@ -70,13 +68,11 @@
       </button>`;
   function grid() {
     const q = $("q").value, found = products.filter(p => matches(p, q));
-    const soon = found.filter(p => p.soon), sold = found.filter(p => p.sold && !p.soon);
-    const list = cat === SOON || cat === SOLD ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
+    const soon = found.filter(p => p.soon);
+    const list = cat === SOON ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
     if ((cat === SOON || cat === "Hammasi") && soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
-    if ((cat === SOLD || cat === "Hammasi") && sold.length)
-      h += `<div class="sec"><h2>Sotildi</h2><p>Bu kiyimlar sotib bo'lingan.</p></div>` + sold.map(card).join("");
     $("grid").innerHTML = h || `<p class="empty">${q.trim() ? "Hech narsa topilmadi." : "Hozircha tovar yo'q."}</p>`;
   }
 
@@ -177,7 +173,27 @@
     const card = e.target.closest(".card"); if (card) openProduct(card.dataset.id);
   });
   $("cartBtn").onclick = openCart;
-  $("q").oninput = grid;
+  // Qidiruvda yordam: firma va yosh bo'yicha tayyor variantlar.
+  const BRANDS = ["H&M", "Carter's", "Next", "George"];
+  const AGES = ["0-3 oy", "3-6 oy", "6-12 oy", "1-1,5 yosh", "2-3 yosh", "4-5 yosh"];
+  function suggest() {
+    const t = $("q").value.trim().toLowerCase();
+    const list = !t ? [...BRANDS, ...AGES]
+      : /^\d/.test(t) ? AGES.filter(a => a.startsWith(t))
+      : BRANDS.filter(b => b.toLowerCase().replace(/[^a-z]/g, "").startsWith(t.replace(/[^a-z]/g, "") || "?"));
+    const show = list.filter(s => s.toLowerCase() !== t);
+    $("sug").innerHTML = show.map(s => `<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join("");
+    $("sug").hidden = !show.length;
+  }
+  $("q").oninput = () => { cat = "Hammasi"; chips(); grid(); suggest(); };
+  $("q").onfocus = suggest;
+  $("q").onkeydown = e => { if (e.key === "Enter" || e.key === "Escape") { $("sug").hidden = true; $("q").blur(); } };
+  $("sug").onpointerdown = e => e.preventDefault(); // bosilganda maydon fokusi yo'qolmasin
+  $("sug").onclick = e => {
+    const b = e.target.closest("[data-sug]"); if (!b) return;
+    $("q").value = b.dataset.sug; cat = "Hammasi"; chips(); grid(); $("q").blur(); $("sug").hidden = true;
+  };
+  $("q").onblur = () => { $("sug").hidden = true; };
 
   $("footDelivery").textContent = C.delivery || "";
   $("footLinks").innerHTML = [
