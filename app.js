@@ -12,6 +12,8 @@
   const save = () => { try { localStorage.setItem("nubi_cart", JSON.stringify(cart)); } catch (e) {} badge(); };
   const find = id => products.find(p => p.id === id);
   const gone = window.nubiGone, soldOut = window.nubiSoldOut;
+  // Telegram xabaridagi surat havolasi: Telegram uni rasm qilib ko'rsatadi.
+  const photoLink = u => u ? new URL(u, location.href).href : "";
   const pieceOf = (p, id) => (p.pieces || []).find(x => x.id === id);
   const pieceSold = (pc, s) => (pc.soldSizes || []).includes(s || "");
   // To'plam faqat shu yoshda hech bir donasi sotilmagan bo'lsa butun sotiladi.
@@ -132,7 +134,7 @@
       const s = e.target.closest("[data-s]");
       if (s) { size = s.dataset.s; draw(); return; }
       if (e.target.closest("#askBtn")) {
-        const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}${piece ? " — " + piece.name : ""}» qachon keladi va narxi qancha bo'ladi?`;
+        const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}${piece ? " — " + piece.name : ""}» qachon keladi va narxi qancha bo'ladi?${shown()[0] ? "\n\n" + photoLink(shown()[0]) : ""}`;
         window.open(C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}` : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         return;
       }
@@ -204,7 +206,7 @@
       openCart(); return;
     }
     if (e.target.closest("#orderBtn")) {
-      const lines = cart.map((i, n) => { const p = line(i); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}`; });
+      const lines = cart.map((i, n) => { const p = line(i); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}${p.photo ? "\nRasmi: " + photoLink(p.photo) : ""}`; });
       const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
       const note = $("note").value.trim();
       const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytidan zakaz:\n\n${lines.join("\n")}\n\nJami: ${som(total)}${note ? "\n\nManzil/izoh: " + note : ""}`;
