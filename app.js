@@ -16,6 +16,41 @@
     $("cartCount").textContent = n; $("cartCount").hidden = !n;
   };
 
+  // Yoshni oyga aylantirib solishtiradi: "1-1,5 yosh" deb qidirilsa "12, 18 oy" ham topiladi.
+  const UNIT = "(oylik|oy|ойлик|ой|мес[а-я]*|yoshli|yosh|йош|ёш|лет|года|год)(?![a-zа-яё'])";
+  const NUM = "(\\d+(?:\\.\\d+)?)";
+  const AGE = new RegExp(`${NUM}(?:\\s*(?:${UNIT})?\\s*[-–—]\\s*${NUM})?\\s*(?:${UNIT})?`, "g");
+  const clean = s => String(s ?? "").toLowerCase().replace(/(\d),5(?!\d)/g, "$1.5");
+  const isYear = u => /^(y|йош|ёш|лет|год)/.test(u);
+  // Ro'yxatdagi yozuvlardan oy oraliqlarini chiqaradi. Birligi yozilmagan son keyingisining birligini oladi.
+  function ages(list) {
+    const out = []; let next = "";
+    [...list].reverse().forEach(raw => {
+      let m = [...clean(raw).matchAll(AGE)];
+      if (m.some(x => x[2] || x[4])) m = m.filter(x => x[2] || x[4]);
+      m.reverse().forEach(x => {
+        const a = +x[1], b = +(x[3] || x[1]);
+        const u2 = x[4] || x[2] || next, u1 = x[2] || u2;
+        if (x[4] || x[2]) next = x[2] || x[4];
+        if (!u2 && b > 36) return; // 62, 98 kabi santimetr o'lchamlar yosh emas
+        const months = (n, u) => n * ((u ? isYear(u) : b < 3) ? 12 : 1);
+        out.push([months(a, u1), months(b, u2)]);
+      });
+    });
+    return out;
+  }
+  const overlap = ([a, b], [c, d]) => a === b || c === d ? a <= d && c <= b : a < d && c < b;
+  function matches(p, q) {
+    q = clean(q).trim();
+    if (!q) return true;
+    const isAge = !q.replace(AGE, "").replace(/[\s,;.\-–—]/g, "");
+    if (isAge) {
+      const want = ages(q.split(/[,;]/)), have = ages(p.sizes || []);
+      return want.some(w => have.some(h => overlap(w, h)));
+    }
+    return clean([p.name, p.desc, ...(p.sizes || []), ...nubiCats(p)].join(" ")).includes(q);
+  }
+
   function chips() {
     const used = new Set(products.filter(p => !p.soon && !p.sold).flatMap(nubiCats));
     const cats = ["Hammasi", ...(C.cats || []).filter(c => used.has(c)), ...[...used].filter(c => !(C.cats || []).includes(c))];
@@ -34,14 +69,15 @@
         </div>
       </button>`;
   function grid() {
-    const soon = products.filter(p => p.soon), sold = products.filter(p => p.sold && !p.soon);
-    const list = cat === SOON || cat === SOLD ? [] : products.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
+    const q = $("q").value, found = products.filter(p => matches(p, q));
+    const soon = found.filter(p => p.soon), sold = found.filter(p => p.sold && !p.soon);
+    const list = cat === SOON || cat === SOLD ? [] : found.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
     if ((cat === SOON || cat === "Hammasi") && soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");
     if ((cat === SOLD || cat === "Hammasi") && sold.length)
       h += `<div class="sec"><h2>Sotildi</h2><p>Bu kiyimlar sotib bo'lingan.</p></div>` + sold.map(card).join("");
-    $("grid").innerHTML = h || '<p class="empty">Hozircha tovar yo\'q.</p>';
+    $("grid").innerHTML = h || `<p class="empty">${q.trim() ? "Hech narsa topilmadi." : "Hozircha tovar yo'q."}</p>`;
   }
 
   function openProduct(id) {
@@ -141,6 +177,7 @@
     const card = e.target.closest(".card"); if (card) openProduct(card.dataset.id);
   });
   $("cartBtn").onclick = openCart;
+  $("q").oninput = grid;
 
   $("footDelivery").textContent = C.delivery || "";
   $("footLinks").innerHTML = [

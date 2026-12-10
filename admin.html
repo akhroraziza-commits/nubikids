@@ -43,6 +43,9 @@
   <div id="panel" hidden>
     <div class="box">
       <h2 id="formTitle">Yangi tovar</h2>
+      <label for="fPhotos">Suratlar</label>
+      <input id="fPhotos" type="file" accept="image/*" multiple>
+      <div class="prev" id="prev"></div>
       <label for="fName">Nomi</label>
       <input class="inp" id="fName" placeholder="Masalan: Qizlar ko'ylagi, gulli">
       <div class="two">
@@ -52,13 +55,10 @@
       <p class="hint" id="soonHint" hidden>Faqat surat (skrinshot) yuklash kifoya. Kelganda «Keldi — narx qo'yish» ni bosasiz.</p>
       <label id="catLbl">Kategoriya (katakchani bosing, bir nechtasini tanlash mumkin)</label>
       <div class="cats" id="fCats" role="group" aria-labelledby="catLbl"></div>
-      <label for="fSizes">O'lchamlar (vergul bilan)</label>
-      <input class="inp" id="fSizes" placeholder="92, 98, 104">
+      <label for="fSizes">Yoshi: oy yoki yosh (vergul bilan)</label>
+      <input class="inp" id="fSizes" placeholder="12-18 oy, 2-3 yosh">
       <label for="fDesc">Tavsif (ixtiyoriy)</label>
       <textarea id="fDesc" placeholder="Matosi, mavsumi, rangi…"></textarea>
-      <label for="fPhotos">Suratlar</label>
-      <input id="fPhotos" type="file" accept="image/*" multiple>
-      <div class="prev" id="prev"></div>
       <button class="cta" id="saveBtn">Saytga qo'shish</button>
       <button class="ghost" id="cancelBtn" hidden style="margin-top:8px;width:100%">Bekor qilish</button>
     </div>
@@ -164,7 +164,7 @@
       say("Saqlanmoqda…");
       const item = {
         id, name, price, soon: soon || undefined,
-        category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/[,;]+/).map(s => s.trim()).filter(Boolean),
+        category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/;|(?<!\d),|,(?!5(?!\d))/).map(s => s.trim()).filter(Boolean),
         desc: $("fDesc").value.trim(), photos: urls
       };
       await commit(list => {

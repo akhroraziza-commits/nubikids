@@ -60,6 +60,8 @@ h1,h2,h3,.logo{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0
 .sheet h2{font-size:24px}
 .desc{color:var(--muted);margin:8px 0 0;white-space:pre-line}
 .lbl{font-weight:700;margin:16px 0 8px;font-size:14px}
+.search{max-width:640px;margin:0 auto 12px;padding:0 16px}
+.search input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit}
 .sz{display:flex;flex-wrap:wrap;gap:8px}
 .sz button{min-width:52px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700}
 .sz button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
