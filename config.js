@@ -8,3 +8,15 @@ window.NUBI = {
   // Admin sahifa tovarlarni shu GitHub repoga yozadi:
   repo: { owner: "akhroraziza-commits", name: "nubikids", branch: "main" }
 };
+
+// Tayyor kategoriyalar (admin sahifada tugma bo'lib chiqadi).
+window.NUBI.cats = ["O'g'il bolalar", "Qizlar", "Chaqaloqlar"];
+// Tovar qaysi kategoriyalarga tegishli (eski, qo'lda yozilgan nomlarni ham tushunadi).
+window.nubiCats = p => {
+  if (Array.isArray(p.cats)) return p.cats;
+  const t = String(p.category || "").toLowerCase().replace(/[^a-z\u0400-\u04ff ]/g, ""), r = [];
+  if (/gil|ogl|ugl/.test(t)) r.push("O'g'il bolalar");
+  if (/qiz/.test(t)) r.push("Qizlar");
+  if (/chaqaloq/.test(t)) r.push("Chaqaloqlar");
+  return r.length ? r : (p.category ? [p.category] : []);
+};

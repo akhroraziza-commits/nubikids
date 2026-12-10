@@ -1,5 +1,6 @@
 (() => {
   const C = window.NUBI || {};
+  const nubiCats = window.nubiCats || (p => p.category ? [p.category] : []);
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const som = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
@@ -16,7 +17,8 @@
   };
 
   function chips() {
-    const cats = ["Hammasi", ...new Set(products.filter(p => !p.soon && !p.sold).map(p => p.category).filter(Boolean))];
+    const used = new Set(products.filter(p => !p.soon && !p.sold).flatMap(nubiCats));
+    const cats = ["Hammasi", ...(C.cats || []).filter(c => used.has(c)), ...[...used].filter(c => !(C.cats || []).includes(c))];
     if (products.some(p => p.soon)) cats.push(SOON);
     if (products.some(p => p.sold && !p.soon)) cats.push(SOLD);
     $("chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
@@ -33,7 +35,7 @@
       </button>`;
   function grid() {
     const soon = products.filter(p => p.soon), sold = products.filter(p => p.sold && !p.soon);
-    const list = cat === SOON || cat === SOLD ? [] : products.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || p.category === cat));
+    const list = cat === SOON || cat === SOLD ? [] : products.filter(p => !p.soon && !p.sold && (cat === "Hammasi" || nubiCats(p).includes(cat)));
     let h = list.map(card).join("");
     if ((cat === SOON || cat === "Hammasi") && soon.length)
       h += `<div class="sec"><h2>Yo'lda kelyapti</h2><p>Bu kiyimlar yo'lda — tez kunda sotuvga chiqadi. Narxi kelganda qo'yiladi.</p></div>` + soon.map(card).join("");

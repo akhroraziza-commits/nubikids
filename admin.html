@@ -48,9 +48,8 @@
         <div><label for="fPrice">Narxi (so'm)</label><input class="inp" id="fPrice" inputmode="numeric" placeholder="180000"></div>
         <div><label for="fOld">Eski narx (ixtiyoriy)</label><input class="inp" id="fOld" inputmode="numeric"></div>
       </div>
-      <label for="fCat">Kategoriya</label>
-      <input class="inp" id="fCat" list="cats" placeholder="Qizlar / O'g'il bolalar / Chaqaloqlar">
-      <datalist id="cats"></datalist>
+      <label id="catLbl">Kategoriya (mos kelganini bosing, ikkitasini ham tanlash mumkin)</label>
+      <div class="sz" id="fCats" role="group" aria-labelledby="catLbl"></div>
       <label for="fSizes">O'lchamlar (vergul bilan)</label>
       <input class="inp" id="fSizes" placeholder="92, 98, 104">
       <label for="fDesc">Tavsif (ixtiyoriy)</label>
@@ -71,6 +70,7 @@
 <script>
 (() => {
   const R = (window.NUBI || {}).repo || {};
+  const nubiCats = window.nubiCats || (p => p.category ? [p.category] : []);
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const som = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
@@ -105,7 +105,6 @@
   }
 
   function render() {
-    $("cats").innerHTML = [...new Set(products.map(p => p.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
     $("list").innerHTML = products.length ? products.map(p => `
       <div class="row">
         ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
@@ -122,7 +121,7 @@
   }
   function resetForm() {
     editId = null; photos = []; $("fSoon").checked = false; $("soonHint").hidden = true;
-    ["fName", "fPrice", "fOld", "fCat", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = "");
+    ["fName", "fPrice", "fOld", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]);
     $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
   }
 
@@ -148,6 +147,7 @@
     const name = $("fName").value.trim() || (soon ? "Yo'lda kelayotgan kiyim" : ""), price = parseInt($("fPrice").value.replace(/\D/g, ""), 10) || 0;
     if (soon && !photos.length) return say("Kamida bitta surat yuklang.");
     if (!soon && (!name || !price)) return say("Nomi va narxini yozing.");
+    if (!soon && !getCats().length) return say("Kategoriyani tanlang.");
     const btn = $("saveBtn"); btn.disabled = true;
     try {
       const id = editId || "p" + Date.now().toString(36);
@@ -162,7 +162,7 @@
       say("Saqlanmoqda…");
       const item = {
         id, name, price, soon: soon || undefined, old_price: parseInt($("fOld").value.replace(/\D/g, ""), 10) || undefined,
-        category: $("fCat").value.trim(), sizes: $("fSizes").value.split(/[,;]+/).map(s => s.trim()).filter(Boolean),
+        category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/[,;]+/).map(s => s.trim()).filter(Boolean),
         desc: $("fDesc").value.trim(), photos: urls
       };
       await commit(list => {
@@ -174,6 +174,14 @@
     btn.disabled = false;
   };
   $("cancelBtn").onclick = resetForm;
+  // Kategoriya tugmalari: bosilsa tanlanadi, yana bosilsa bekor bo'ladi.
+  function setCats(sel) {
+    const all = [...new Set([...((window.NUBI || {}).cats || []), ...sel])];
+    $("fCats").innerHTML = all.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${sel.includes(c)}">${esc(c)}</button>`).join("");
+  }
+  const getCats = () => [...$("fCats").querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.c);
+  $("fCats").onclick = e => { const b = e.target.closest("[data-c]"); if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); };
+  setCats([]);
   $("fSoon").onchange = () => { $("soonHint").hidden = !$("fSoon").checked; };
 
   $("list").onclick = async e => {
@@ -185,7 +193,7 @@
       $("fSoon").checked = !!p.soon && !arrived; $("soonHint").hidden = !$("fSoon").checked;
       if (arrived) setTimeout(() => $("fPrice").focus(), 400);
       $("fName").value = p.name; $("fPrice").value = p.price || ""; $("fOld").value = p.old_price || "";
-      $("fCat").value = p.category || ""; $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
+      setCats(nubiCats(p)); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
       $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
     }
