@@ -2,17 +2,15 @@
  {
   "id": "phmkoylak1",
   "name": "Qizil bantikli ko'ylak",
+  "price": 135000,
   "brand": "H&M",
-  "price": 0,
-  "soon": true,
   "category": "Qizlar",
   "cats": [
    "Qizlar"
   ],
   "sizes": [
    "1,5-2 yosh",
-   "2-3 yosh",
-   "3-4 yosh"
+   "2-3 yosh"
   ],
   "desc": "H&M paxtali qizil ko'ylak, oq bantik naqshli.\nUzun yengli, yoqasi burmali.\nYangi yil va bayramlarga juda mos.",
   "photos": [
