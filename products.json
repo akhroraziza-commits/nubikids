@@ -14,7 +14,8 @@
   ],
   "desc": "H&M paxtali qizil ko'ylak, oq bantik naqshli.\nUzun yengli, yoqasi burmali.\nYangi yil va bayramlarga juda mos.",
   "photos": [
-   "img/hm-qizil-koylak.jpg"
+   "img/hm-qizil-koylak.jpg",
+   "img/hm-qizil-koylak-2.jpg"
   ],
   "sold": false
  },
@@ -35,7 +36,8 @@
   ],
   "desc": "To'plamda 3 ta uzun yengli bodi va 3 ta ishton: to'q qizil, oq va och pushti.\nBodi old tomonidan yopiladi, kiydirish oson.",
   "photos": [
-   "img/hm-bodi-ishton.jpg"
+   "img/hm-bodi-ishton.jpg",
+   "img/hm-bodi-ishton-2.jpg"
   ],
   "sold": false,
   "soon": false,
@@ -79,7 +81,8 @@
   ],
   "desc": "To'plamda 2 ta oq kolgotka: biri tilla rang nuqtali, ikkinchisi bantikli.",
   "photos": [
-   "img/hm-kolgotka.jpg"
+   "img/hm-kolgotka.jpg",
+   "img/hm-kolgotka-2.jpg"
   ],
   "sold": false,
   "pieceNote": "Bitta kolgotka 70 000 so'm. Ikkalasi birga: 140 000 so'm.",
