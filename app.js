@@ -121,7 +121,7 @@
       const label = p.sold || !left ? (piece ? "Sotilgan" : "To'plam butun qolmagan, donasini tanlang") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
       const photos = shown();
       $("pdBody").innerHTML = `
-        <button class="x" data-close aria-label="Yopish">×</button>
+        <button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
         <div class="gal-wrap"><div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>${arrows(photos.length)}</div>
         <div class="sheet-in">
           ${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}
@@ -178,10 +178,23 @@
     t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" });
   }
 
+  // Telefonning "orqaga" tugmasi saytdan chiqib ketmasin, ochiq oynani yopsin.
+  // Har bir ochiq oynaga tarixda bitta qadam to'g'ri keladi.
+  const openCount = () => document.querySelectorAll("dialog[open]").length;
+  new MutationObserver(() => {
+    const want = openCount(), have = (history.state && history.state.n) || 0;
+    for (let n = have + 1; n <= want; n++) history.pushState({ n }, "");
+    if (want < have) history.go(want - have);
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  addEventListener("popstate", e => {
+    const want = (e.state && e.state.n) || 0;
+    ["lb", "cd", "pd"].forEach(id => { const d = $(id); if (d && d.open && openCount() > want) d.close(); });
+  });
+
   // Suratni to'liq ekranda ko'rsatish (chapga-o'ngga surib almashtiriladi).
   function zoom(photos, i) {
     if (!$("lb")) document.body.insertAdjacentHTML("beforeend", '<dialog id="lb" class="lb"><div id="lbBody"></div></dialog>');
-    $("lbBody").innerHTML = `<button class="x" data-close aria-label="Yopish">×</button>
+    $("lbBody").innerHTML = `<button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
       <div class="lb-track">${photos.map(u => `<div><img src="${esc(u)}" alt=""></div>`).join("")}</div>
       ${arrows(photos.length)}
       ${photos.length > 1 ? `<div class="lb-n"><span id="lbN">${i + 1}</span> / ${photos.length}</div>` : ""}`;
@@ -208,7 +221,7 @@
     });
     const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
     $("cdBody").innerHTML = `
-      <button class="x" data-close aria-label="Yopish">×</button>
+      <button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
       <div class="sheet-in"><h2>Savatcha</h2>
       ${cart.length ? cart.map((i, n) => { const p = line(i); return `
         <div class="row">

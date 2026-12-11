@@ -127,3 +127,6 @@ textarea{min-height:70px;resize:vertical}
 .arr.prev{left:10px}
 .arr.next{right:10px}
 .lb .arr{position:fixed;color:#14131a}
+.back{position:absolute;top:10px;left:10px;z-index:2;height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.9);color:#2b2a33;font:inherit;font-weight:700;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,.15);cursor:pointer}
+.lb .back{position:fixed;top:12px;left:12px}
+#cdBody .sheet-in{padding-top:58px}
