@@ -1,5 +1,68 @@
 [
  {
+  "id": "phmkoylak1",
+  "name": "Qizil bantikli ko'ylak",
+  "brand": "H&M",
+  "price": 0,
+  "soon": true,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "1,5-2 yosh",
+   "2-3 yosh",
+   "3-4 yosh"
+  ],
+  "desc": "H&M paxtali qizil ko'ylak, oq bantik naqshli.\nUzun yengli, yoqasi burmali.\nYangi yil va bayramlarga juda mos.",
+  "photos": [
+   "img/hm-qizil-koylak.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "phmbodi001",
+  "name": "Bodi va ishton, 3 komplekt (6 talik)",
+  "brand": "H&M",
+  "price": 0,
+  "soon": true,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-4 oy",
+   "4-6 oy",
+   "6-9 oy"
+  ],
+  "desc": "To'plamda 3 ta uzun yengli bodi va 3 ta ishton: to'q qizil, oq va och pushti.\nBodi old tomonidan yopiladi, kiydirish oson.",
+  "photos": [
+   "img/hm-bodi-ishton.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "phmkolgot1",
+  "name": "Oq kolgotka, 2 talik",
+  "brand": "H&M",
+  "price": 0,
+  "soon": true,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "1-2 yosh",
+   "2-4 yosh"
+  ],
+  "desc": "To'plamda 2 ta oq kolgotka: biri tilla rang nuqtali, ikkinchisi bantikli.",
+  "photos": [
+   "img/hm-kolgotka.jpg"
+  ],
+  "sold": false
+ },
+ {
   "id": "ptubodi1",
   "name": "Uzun yengli bodi, 5 talik to'plam (pushti-ko'k)",
   "brand": "Tu Baby",
