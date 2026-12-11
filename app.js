@@ -92,6 +92,13 @@
     $("grid").innerHTML = h || `<p class="empty">${q.trim() ? "Hech narsa topilmadi." : "Hozircha tovar yo'q."}</p>`;
   }
 
+  // Tovar va savatcha sahifasining tepa qatori: pastga tushilsa ham ko'rinib turadi.
+  const topBar = withCart => {
+    const n = cart.reduce((s, i) => s + i.qty, 0);
+    return `<div class="bar"><button class="barback" data-close>‹ Orqaga</button><span class="logo">nubi<span>kids</span></span>
+      ${withCart ? `<button class="barcart" data-cart>Savatcha${n ? ` <b>${n}</b>` : ""}</button>` : "<i></i>"}</div>`;
+  };
+
   function openProduct(id) {
     const p = find(id); if (!p) return;
     const pieces = p.pieces || [];
@@ -123,8 +130,8 @@
       const label = p.sold || !any ? (piece ? "Sotilgan" : "To'plam butun qolmagan, donasini tanlang") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
       const photos = shown();
       $("pdBody").innerHTML = `
-        <button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
-        <div class="gal-wrap"><div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>${arrows(photos.length)}</div>
+        ${topBar(true)}
+        <div class="pgrid"><div class="gal-wrap"><div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>${arrows(photos.length)}</div>
         <div class="sheet-in">
           ${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}
           <h2>${esc(p.name)}${piece ? " — " + esc(piece.name) : ""}</h2>
@@ -136,10 +143,11 @@
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
           ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${sizeOpen(s) ? "" : "disabled"}>${esc(s)}</button>`).join("")}</div>` : ""}
           ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${blocked ? "disabled" : ""}>${label}</button>`}
-        </div>`;
+        </div></div>`;
     };
     draw();
     $("pdBody").onclick = e => {
+      if (e.target.closest("[data-cart]")) { $("pd").close(); openCart(); return; }
       const go = e.target.closest("[data-go]");
       if (go) { slide($("pdBody").querySelector(".gal"), +go.dataset.go); return; }
       const z = e.target.closest("[data-zoom]");
@@ -170,6 +178,7 @@
       }
     };
     $("pd").showModal();
+    $("pd").scrollTop = 0;
   }
 
   // Rasm yonidagi strelkalar (rasm 2 ta va undan ko'p bo'lsa).
@@ -226,7 +235,7 @@
     });
     const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
     $("cdBody").innerHTML = `
-      <button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
+      ${topBar(false)}
       <div class="sheet-in"><h2>Savatcha</h2>
       ${cart.length ? cart.map((i, n) => { const p = line(i); return `
         <div class="row">
