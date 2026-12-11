@@ -21,9 +21,8 @@
  {
   "id": "phmbodi001",
   "name": "Bodi va ishton, 3 komplekt (6 talik)",
+  "price": 130000,
   "brand": "H&M",
-  "price": 0,
-  "soon": true,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
