@@ -98,9 +98,20 @@
     let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
     const needSize = !p.soon && p.sizes && p.sizes.length > 0;
     const free = s => piece ? !pieceSold(piece, s) : setFree(p, s);
+    // Yosh tugmasi shu yoshda kamida bitta donasi qolgan bo'lsa ochiq turadi.
+    const sizeOpen = s => !pieces.length || pieces.some(x => !pieceSold(x, s));
+    // Tanlangan yoshda hozirgi tanlov sotilgan bo'lsa, qolgan donasiga o'tadi.
+    const pickSize = s => {
+      size = s;
+      if (!free(s)) piece = pieces.find(x => x.price > 0 && !pieceSold(x, s)) || pieces.find(x => !pieceSold(x, s)) || piece;
+    };
+    if (size) pickSize(size);
     const shown = () => piece ? [piece.photo] : (p.photos || []);
-    const option = (pc, photo, name, price, off) => `<button data-pc="${esc(pc)}" aria-pressed="${(piece ? piece.id : "") === pc}" ${off ? "disabled" : ""}>
-        <img src="${esc(photo)}" alt=""><b>${esc(name)}</b><small>${off ? "Sotildi" : p.soon ? "Tez kunda" : price ? som(price) : "—"}</small></button>`;
+    // off: "sold" — donasi sotilgan, "part" — to'plam bu yoshda to'liq emas.
+    // Boshqa yoshda bor bo'lsa xira tursa ham bosiladi, yosh o'zi almashadi.
+    const buyable = x => needSize ? p.sizes.some(s => x ? !pieceSold(x, s) : setFree(p, s)) : x ? !soldOut(p, x) : true;
+    const option = (pc, photo, name, price, off) => `<button data-pc="${esc(pc)}" aria-pressed="${(piece ? piece.id : "") === pc}" ${off ? `class="${off}"` : ""} ${buyable(pieceOf(p, pc)) ? "" : "disabled"}>
+        <span class="pimg"><img src="${esc(photo)}" alt=""></span><b>${esc(name)}</b><small>${off === "sold" ? "SOTILDI" : off === "part" ? "To'liq emas" : p.soon ? "Tez kunda" : price ? som(price) : "—"}</small></button>`;
     const draw = () => {
       if (size && !free(size)) size = null;
       const price = piece ? piece.price : p.price;
@@ -117,11 +128,11 @@
           <h2>${esc(p.name)}${piece ? " — " + esc(piece.name) : ""}</h2>
           ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : price ? `<div class="price">${som(price)}${!piece && p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>` : ""}
           ${pieces.length ? `<div class="lbl">To'plam yoki donasini tanlang</div><div class="pieces">
-            ${p.soon || p.price ? option("", (p.photos || [])[0] || "", "To'plam", p.price, false) : ""}
-            ${pieces.map(x => option(x.id, x.photo, x.name, x.price, soldOut(p, x))).join("")}</div>
+            ${p.soon || p.price ? option("", (p.photos || [])[0] || "", "To'plam", p.price, size && !setFree(p, size) ? "part" : "") : ""}
+            ${pieces.map(x => option(x.id, x.photo, x.name, x.price, soldOut(p, x) || (size && pieceSold(x, size)) ? "sold" : "")).join("")}</div>
             ${p.pieceNote ? `<p class="desc" style="font-size:13px">${esc(p.pieceNote)}</p>` : ""}` : ""}
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
-          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${free(s) ? "" : "disabled"}>${esc(s)}</button>`).join("")}</div>` : ""}
+          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${sizeOpen(s) ? "" : "disabled"}>${esc(s)}</button>`).join("")}</div>` : ""}
           ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${blocked ? "disabled" : ""}>${label}</button>`}
         </div>`;
     };
@@ -132,9 +143,17 @@
       const z = e.target.closest("[data-zoom]");
       if (z) { zoom(shown(), +z.dataset.zoom); return; }
       const pc = e.target.closest("[data-pc]");
-      if (pc) { piece = pieceOf(p, pc.dataset.pc) || null; draw(); return; }
+      if (pc) {
+        piece = pieceOf(p, pc.dataset.pc) || null;
+        if (needSize && !(size && free(size))) {
+          const open = p.sizes.filter(free);
+          // Yosh tanlangan bo'lsa bo'sh yoshga o'tadi; tanlanmagan bo'lsa faqat bitta yosh qolganda tanlaydi.
+          size = size || open.length === 1 ? open[0] || null : null;
+        }
+        draw(); return;
+      }
       const s = e.target.closest("[data-s]");
-      if (s) { size = s.dataset.s; draw(); return; }
+      if (s) { pickSize(s.dataset.s); draw(); return; }
       if (e.target.closest("#askBtn")) {
         const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}${piece ? " — " + piece.name : ""}» qachon keladi va narxi qancha bo'ladi?${shown()[0] ? "\n\n" + photoLink(shown()[0]) : ""}`;
         window.open(C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}` : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`, "_blank", "noopener");
