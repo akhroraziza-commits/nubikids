@@ -18,6 +18,8 @@
   const pieceSold = (pc, s) => (pc.soldSizes || []).includes(s || "");
   // To'plam faqat shu yoshda hech bir donasi sotilmagan bo'lsa butun sotiladi.
   const setFree = (p, s) => !(p.pieces || []).some(pc => pieceSold(pc, s));
+  // Shu yoshdan nechta qolgan. Soni yozilmagan tovarda cheklov yo'q.
+  const left = (p, s) => !(p.pieces && p.pieces.length) && p.stock && p.stock[s || ""] !== undefined ? p.stock[s || ""] : Infinity;
   const badge = () => {
     const n = cart.reduce((s, i) => s + i.qty, 0);
     $("cartCount").textContent = n; $("cartCount").hidden = !n;
@@ -97,9 +99,9 @@
     let piece = pieces.length && !p.soon && !p.price ? pieces.find(x => x.price > 0 && !soldOut(p, x)) || null : null;
     let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
     const needSize = !p.soon && p.sizes && p.sizes.length > 0;
-    const free = s => piece ? !pieceSold(piece, s) : setFree(p, s);
+    const free = s => piece ? !pieceSold(piece, s) : setFree(p, s) && left(p, s) > 0;
     // Yosh tugmasi shu yoshda kamida bitta donasi qolgan bo'lsa ochiq turadi.
-    const sizeOpen = s => !pieces.length || pieces.some(x => !pieceSold(x, s));
+    const sizeOpen = s => pieces.length ? pieces.some(x => !pieceSold(x, s)) : left(p, s) > 0;
     // Tanlangan yoshda hozirgi tanlov sotilgan bo'lsa, qolgan donasiga o'tadi.
     const pickSize = s => {
       size = s;
@@ -116,9 +118,9 @@
       if (size && !free(size)) size = null;
       const price = piece ? piece.price : p.price;
       const noSize = needSize && !size;
-      const left = needSize ? p.sizes.some(free) : free("");
-      const blocked = p.sold || !price || !left || noSize;
-      const label = p.sold || !left ? (piece ? "Sotilgan" : "To'plam butun qolmagan, donasini tanlang") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
+      const any = needSize ? p.sizes.some(free) : free("");
+      const blocked = p.sold || !price || !any || noSize;
+      const label = p.sold || !any ? (piece ? "Sotilgan" : "To'plam butun qolmagan, donasini tanlang") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
       const photos = shown();
       $("pdBody").innerHTML = `
         <button class="x" data-close aria-label="Yopish">×</button><button class="back" data-close>‹ Orqaga</button>
@@ -163,7 +165,7 @@
         const key = piece ? piece.id : "";
         const it = cart.find(i => i.id === p.id && i.size === (size || "") && (i.piece || "") === key);
         if (!it) cart.push({ id: p.id, size: size || "", piece: key, qty: 1 });
-        else if (!pieces.length) it.qty++;
+        else if (!pieces.length && it.qty < left(p, size)) it.qty++;
         save(); $("pd").close(); openCart();
       }
     };
@@ -216,7 +218,10 @@
   function openCart() {
     cart = cart.filter(i => {
       const p = find(i.id); if (!p || p.soon || gone(p)) return false;
-      if (!i.piece) return p.price > 0 && setFree(p, i.size);
+      if (!i.piece) {
+        i.qty = Math.min(i.qty, left(p, i.size));
+        return p.price > 0 && i.qty > 0 && setFree(p, i.size);
+      }
       const pc = pieceOf(p, i.piece); return !!pc && pc.price > 0 && !pieceSold(pc, i.size);
     });
     const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
@@ -244,7 +249,7 @@
     if (q) {
       const i = cart[+q.dataset.n];
       // Har rang va o'lchamdan bittadan bor.
-      if (+q.dataset.q > 0 && (find(i.id).pieces || []).length) return;
+      if (+q.dataset.q > 0 && ((find(i.id).pieces || []).length || i.qty >= left(find(i.id), i.size))) return;
       i.qty += +q.dataset.q;
       if (i.qty < 1) cart.splice(+q.dataset.n, 1);
       openCart(); return;

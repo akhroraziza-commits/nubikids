@@ -29,6 +29,14 @@
   .pc .acts{margin-top:4px}
   .pc .acts button[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff;text-decoration:line-through}
   .pc .inp{margin-top:4px}
+  .stk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px}
+  .stk span{flex:1}
+  .stk button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+  .stk button:disabled{opacity:.35}
+  .stk.out span{color:var(--muted)}
+  .stk-in{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:700}
+  .stk-in span:first-child{min-width:110px}
+  .stk-in .inp{width:90px}
   .cats label{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;cursor:pointer}
   .brands{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .brands label{margin:0}
@@ -67,6 +75,7 @@
       <div class="cats brands" id="fBrands" role="group" aria-labelledby="brandLbl"></div>
       <label for="fSizes">Yoshi: oy yoki yosh (vergul bilan)</label>
       <input class="inp" id="fSizes" placeholder="12-18 oy, 2-3 yosh">
+      <div id="fStock"></div>
       <label for="fDesc">Tavsif (ixtiyoriy)</label>
       <textarea id="fDesc" placeholder="Matosi, mavsumi, rangi…"></textarea>
       <button class="cta" id="saveBtn">Saytga qo'shish</button>
@@ -123,26 +132,47 @@
       <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><small><b>${esc(pc.name)}</b>${pc.price ? " · " + som(pc.price) : ""}</small>
         <div class="acts">${nubiSizes(p).map(s => `<button data-a="piece" data-id="${esc(p.id)}" data-pc="${esc(pc.id)}" data-s="${esc(s)}" aria-pressed="${(pc.soldSizes || []).includes(s)}">${esc(s || "Sotildi")}</button>`).join("")}</div></div></div>`).join("");
   }
+  // Har bir yoshdan nechta qolgani. Yozilmagan bo'lsa 1 ta deb hisoblanadi.
+  const countOf = (p, s) => p.sold ? 0 : p.stock && p.stock[s] !== undefined ? p.stock[s] : 1;
+  function stockRows(p) {
+    if (p.soon || (p.pieces && p.pieces.length)) return "";
+    return nubiSizes(p).map(s => {
+      const n = countOf(p, s), d = `data-a="stock" data-id="${esc(p.id)}" data-s="${esc(s)}"`;
+      return `<div class="stk${n ? "" : " out"}"><span><b>${esc(s || "Soni")}</b> — ${n ? n + " ta bor" : "tugadi"}</span>
+        <button ${d} data-d="-1" ${n ? "" : "disabled"}>1 ta sotildi</button><button ${d} data-d="1" aria-label="Bitta qo'shish">+1</button></div>`;
+    }).join("");
+  }
   function render() {
     $("list").innerHTML = products.length ? products.map(p => `
       <div class="row">
         ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
-        <div><b>${esc(p.name)}</b><small>${p.soon ? "YO'LDA" : som(p.price)}${p.sold ? " · SOTILDI" : ""}</small>
+        <div><b>${esc(p.name)}</b><small>${p.soon ? "YO'LDA" : som(p.price)}${nubiGone(p) ? " · HAMMASI SOTILDI" : ""}</small>
           <div class="acts">
             <button data-a="edit" data-id="${esc(p.id)}">Tahrirlash</button>
             ${p.soon ? `<button data-a="arrived" data-id="${esc(p.id)}">Keldi — narx qo'yish</button>` : ""}
-            <button data-a="sold" data-id="${esc(p.id)}">${p.sold ? "Sotuvga qaytarish" : "Sotildi"}</button>
             <button data-a="del" data-id="${esc(p.id)}" class="danger">O'chirish</button>
-          </div>${pieceRows(p)}</div><span></span>
+          </div>${stockRows(p)}${pieceRows(p)}</div><span></span>
       </div>`).join("") : '<p class="hint">Hali tovar yo\'q.</p>';
   }
   function drawPrev() {
     $("prev").innerHTML = photos.map((p, i) => `<div><img src="${esc(p.preview || p.url)}" alt=""><button data-rm="${i}" aria-label="Olib tashlash">×</button></div>`).join("");
   }
   function resetForm() {
-    editId = null; photos = []; $("fPieces").innerHTML = ""; $("fSoon").checked = false; $("soonHint").hidden = true;
+    editId = null; photos = []; $("fPieces").innerHTML = ""; $("fStock").innerHTML = ""; $("fSoon").checked = false; $("soonHint").hidden = true;
     ["fName", "fPrice", "fSizes", "fDesc", "fPhotos"].forEach(i => $(i).value = ""); setCats([]); setBrand("");
-    $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev();
+    $("formTitle").textContent = "Yangi tovar"; $("saveBtn").textContent = "Saytga qo'shish"; $("cancelBtn").hidden = true; drawPrev(); drawStock();
+  }
+
+  const getSizes = () => $("fSizes").value.split(/;|(?<!\d),|,(?!5(?!\d))/).map(s => s.trim()).filter(Boolean);
+  // "Nechta bor?" katakchalari: yozilgan har bir yosh uchun bittadan.
+  function drawStock(have) {
+    const old = editId && products.find(x => x.id === editId);
+    if (old && old.pieces && old.pieces.length) { $("fStock").innerHTML = ""; return; }
+    const typed = {};
+    $("fStock").querySelectorAll("[data-st]").forEach(i => typed[i.dataset.st] = i.value);
+    const sizes = getSizes();
+    $("fStock").innerHTML = "<label>Nechta bor?</label>" + (sizes.length ? sizes : [""]).map(s => `
+      <div class="stk-in"><span>${esc(s || "Soni")}</span><input class="inp" data-st="${esc(s)}" inputmode="numeric" value="${esc(have ? have(s) : s in typed ? typed[s] : "1")}"> <span>ta</span></div>`).join("");
   }
 
   // Suratni telefonda kichraytiramiz (uzun tomoni 1200px, JPEG).
@@ -184,14 +214,17 @@
       say("Saqlanmoqda…");
       const item = {
         id, name, price, soon: soon || undefined,
-        brand: getBrand() || undefined, category: getCats()[0] || "", cats: getCats(), sizes: $("fSizes").value.split(/;|(?<!\d),|,(?!5(?!\d))/).map(s => s.trim()).filter(Boolean),
+        brand: getBrand() || undefined, category: getCats()[0] || "", cats: getCats(), sizes: getSizes(),
         desc: $("fDesc").value.trim(), photos: urls
       };
+      const stock = {};
+      $("fStock").querySelectorAll("[data-st]").forEach(i => stock[i.dataset.st] = i.value.trim() === "" ? 1 : parseInt(i.value.replace(/\D/g, ""), 10) || 0);
+      if (Object.keys(stock).length) item.stock = stock;
       await commit(list => {
         const i = list.findIndex(p => p.id === id);
         if (i < 0) return list.unshift({ ...item, sold: false });
         const old = list[i];
-        list[i] = { ...item, sold: old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
+        list[i] = { ...item, sold: item.stock ? false : old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }
@@ -213,6 +246,8 @@
   const getBrand = () => $("fBrands").querySelector("input:checked")?.value || "";
   $("fBrands").onchange = e => { if (e.target.checked) $("fBrands").querySelectorAll("input").forEach(i => i.checked = i === e.target); };
   setBrand("");
+  $("fSizes").onchange = () => drawStock();
+  drawStock();
   $("fSoon").onchange = () => { $("soonHint").hidden = !$("fSoon").checked; };
 
   $("list").onclick = async e => {
@@ -228,6 +263,7 @@
         <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><b>${esc(pc.name)}</b><input class="inp" data-pp="${esc(pc.id)}" inputmode="numeric" value="${pc.price || ""}" placeholder="Shu donasining narxi"></div></div>`).join("") + '<p class="hint">Yuqoridagi «Narxi» butun to\'plam uchun. To\'plam qilib sotmasangiz, bo\'sh qoldiring.</p>' : "";
       setCats(nubiCats(p)); setBrand(p.brand || ""); $("fSizes").value = (p.sizes || []).join(", "); $("fDesc").value = p.desc || "";
       $("formTitle").textContent = "Tahrirlash"; $("saveBtn").textContent = "Saqlash"; $("cancelBtn").hidden = false;
+      $("fStock").innerHTML = ""; drawStock(s => String(countOf(p, s)));
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     if (b.dataset.a === "piece") {
@@ -244,13 +280,28 @@
       } catch (err) { say(err.message); b.disabled = false; }
       return;
     }
+    if (b.dataset.a === "stock") {
+      const { s } = b.dataset, d = +b.dataset.d;
+      try {
+        say("Saqlanmoqda…"); b.disabled = true;
+        await commit(list => {
+          const x = list.find(y => y.id === p.id); if (!x) return;
+          const stock = {};
+          nubiSizes(x).forEach(v => stock[v] = countOf(x, v));
+          stock[s] = Math.max(0, countOf(x, s) + d);
+          x.stock = stock; x.sold = false;
+        }, (d < 0 ? "sotildi: " : "qo'shildi: ") + p.name + (s ? " " + s : ""));
+        say("Tayyor.");
+      } catch (err) { say(err.message); b.disabled = false; }
+      return;
+    }
     if (b.dataset.a === "del" && !confirm(`«${p.name}» o'chirilsinmi?`)) return;
+    if (b.dataset.a !== "del") return;
     try {
       say("Saqlanmoqda…");
       await commit(list => {
-        const i = list.findIndex(x => x.id === p.id); if (i < 0) return;
-        b.dataset.a === "del" ? list.splice(i, 1) : (list[i].sold = !list[i].sold);
-      }, (b.dataset.a === "del" ? "o'chirildi: " : "holat: ") + p.name);
+        const i = list.findIndex(x => x.id === p.id); if (i >= 0) list.splice(i, 1);
+      }, "o'chirildi: " + p.name);
       say("Tayyor.");
     } catch (err) { say(err.message); }
   };

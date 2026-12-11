@@ -16,7 +16,10 @@ window.NUBI.brands = ["Tu Baby", "Carter's", "George", "Next", "H&M"];
 // Donalab sotiladigan to'plam: har bir donaning sotilgan yoshlari alohida belgilanadi.
 window.nubiSizes = p => p.sizes && p.sizes.length ? p.sizes : [""];
 window.nubiSoldOut = (p, piece) => window.nubiSizes(p).every(s => (piece.soldSizes || []).includes(s));
-window.nubiGone = p => !!p.sold || !!(p.pieces && p.pieces.length && p.pieces.every(pc => window.nubiSoldOut(p, pc)));
+// stock: har bir yoshdan nechta qolgani, masalan {"2-3 yosh": 2}. Hammasi 0 bo'lsa tovar tugagan.
+window.nubiGone = p => !!p.sold || (p.pieces && p.pieces.length
+  ? p.pieces.every(pc => window.nubiSoldOut(p, pc))
+  : !!p.stock && window.nubiSizes(p).every(s => p.stock[s] === 0));
 // Tovar qaysi kategoriyalarga tegishli (eski, qo'lda yozilgan nomlarni ham tushunadi).
 window.nubiCats = p => {
   if (Array.isArray(p.cats)) return p.cats;

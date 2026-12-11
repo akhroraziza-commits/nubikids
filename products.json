@@ -18,7 +18,12 @@
    "img/hm-qizil-koylak.jpg",
    "img/hm-qizil-koylak-2.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "stock": {
+   "1,5-2 yosh": 1,
+   "2-3 yosh": 2,
+   "3-4 yosh": 0
+  }
  },
  {
   "id": "phmbodi001",
