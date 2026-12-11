@@ -18,7 +18,7 @@
    "img/hm-qizil-koylak.jpg",
    "img/hm-qizil-koylak-2.jpg"
   ],
-  "sold": true,
+  "sold": false,
   "stock": {
    "1,5-2 yosh": 1,
    "2-3 yosh": 2,
