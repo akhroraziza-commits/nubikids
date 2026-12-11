@@ -42,9 +42,8 @@
  {
   "id": "phmkolgot1",
   "name": "Oq kolgotka, 2 talik",
+  "price": 70000,
   "brand": "H&M",
-  "price": 0,
-  "soon": true,
   "category": "Qizlar",
   "cats": [
    "Qizlar"
