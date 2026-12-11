@@ -93,9 +93,7 @@
     "name": "Nuqtali",
     "photo": "img/hm-kolgotka-nuqtali.jpg",
     "price": 70000,
-    "soldSizes": [
-     "2-4 yosh"
-    ]
+    "soldSizes": []
    },
    {
     "id": "bantikli",
