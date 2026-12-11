@@ -67,7 +67,7 @@
  {
   "id": "phmkolgot1",
   "name": "Oq kolgotka, 2 talik",
-  "price": 70000,
+  "price": 140000,
   "brand": "H&M",
   "category": "Qizlar",
   "cats": [
@@ -81,7 +81,26 @@
   "photos": [
    "img/hm-kolgotka.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "pieceNote": "Bitta kolgotka 70 000 so'm. Ikkalasi birga: 140 000 so'm.",
+  "pieces": [
+   {
+    "id": "nuqtali",
+    "name": "Nuqtali",
+    "photo": "img/hm-kolgotka-nuqtali.jpg",
+    "price": 70000,
+    "soldSizes": []
+   },
+   {
+    "id": "bantikli",
+    "name": "Bantikli",
+    "photo": "img/hm-kolgotka-bantikli.jpg",
+    "price": 70000,
+    "soldSizes": [
+     "1-2 yosh"
+    ]
+   }
+  ]
  },
  {
   "id": "ptubodi1",
