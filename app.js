@@ -111,7 +111,7 @@
       const photos = shown();
       $("pdBody").innerHTML = `
         <button class="x" data-close aria-label="Yopish">×</button>
-        <div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>
+        <div class="gal-wrap"><div class="gal${p.soon || piece ? " fit" : ""}">${photos.length ? photos.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)}" data-zoom="${i}">`).join("") : `<div>${HANGER}</div>`}</div>${arrows(photos.length)}</div>
         <div class="sheet-in">
           ${p.brand ? `<div class="brand">${esc(p.brand)}</div>` : ""}
           <h2>${esc(p.name)}${piece ? " — " + esc(piece.name) : ""}</h2>
@@ -127,6 +127,8 @@
     };
     draw();
     $("pdBody").onclick = e => {
+      const go = e.target.closest("[data-go]");
+      if (go) { slide($("pdBody").querySelector(".gal"), +go.dataset.go); return; }
       const z = e.target.closest("[data-zoom]");
       if (z) { zoom(shown(), +z.dataset.zoom); return; }
       const pc = e.target.closest("[data-pc]");
@@ -149,17 +151,27 @@
     $("pd").showModal();
   }
 
+  // Rasm yonidagi strelkalar (rasm 2 ta va undan ko'p bo'lsa).
+  const arrows = n => n > 1 ? '<button class="arr prev" data-go="-1" aria-label="Oldingi rasm">‹</button><button class="arr next" data-go="1" aria-label="Keyingi rasm">›</button>' : "";
+  // Oxirgi rasmdan keyin yana birinchisiga qaytadi.
+  function slide(t, d) {
+    const n = t.children.length, i = (Math.round(t.scrollLeft / t.clientWidth) + d + n) % n;
+    t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" });
+  }
+
   // Suratni to'liq ekranda ko'rsatish (chapga-o'ngga surib almashtiriladi).
   function zoom(photos, i) {
     if (!$("lb")) document.body.insertAdjacentHTML("beforeend", '<dialog id="lb" class="lb"><div id="lbBody"></div></dialog>');
     $("lbBody").innerHTML = `<button class="x" data-close aria-label="Yopish">×</button>
       <div class="lb-track">${photos.map(u => `<div><img src="${esc(u)}" alt=""></div>`).join("")}</div>
+      ${arrows(photos.length)}
       ${photos.length > 1 ? `<div class="lb-n"><span id="lbN">${i + 1}</span> / ${photos.length}</div>` : ""}`;
     $("lb").showModal();
     const t = $("lbBody").querySelector(".lb-track");
     t.scrollLeft = t.clientWidth * i;
     t.onscroll = () => { const n = $("lbN"); if (n) n.textContent = Math.round(t.scrollLeft / t.clientWidth) + 1; };
     t.onclick = e => { if (e.target.tagName !== "IMG") $("lb").close(); };
+    $("lbBody").onclick = e => { const go = e.target.closest("[data-go]"); if (go) slide(t, +go.dataset.go); };
   }
 
   // Savatdagi qator: butun tovar yoki to'plamning bitta donasi.
