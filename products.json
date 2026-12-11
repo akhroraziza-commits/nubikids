@@ -21,7 +21,7 @@
  {
   "id": "phmbodi001",
   "name": "Bodi va ishton, 3 komplekt (6 talik)",
-  "price": 130000,
+  "price": 390000,
   "brand": "H&M",
   "category": "Chaqaloqlar",
   "cats": [
@@ -37,7 +37,32 @@
   "photos": [
    "img/hm-bodi-ishton.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "soon": false,
+  "pieceNote": "Bir komplekt: 1 ta bodi va 1 ta ishton, 130 000 so'm. Uchala komplekt: 390 000 so'm.",
+  "pieces": [
+   {
+    "id": "qizil",
+    "name": "To'q qizil",
+    "photo": "img/hm-bodi-ishton.jpg",
+    "price": 130000,
+    "soldSizes": []
+   },
+   {
+    "id": "oq",
+    "name": "Oq",
+    "photo": "img/hm-bodi-ishton.jpg",
+    "price": 130000,
+    "soldSizes": []
+   },
+   {
+    "id": "pushti",
+    "name": "Och pushti",
+    "photo": "img/hm-bodi-ishton.jpg",
+    "price": 130000,
+    "soldSizes": []
+   }
+  ]
  },
  {
   "id": "phmkolgot1",
