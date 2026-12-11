@@ -26,14 +26,15 @@
   .hint{color:var(--muted);font-size:13px;margin:4px 0 0}
   .pc{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin-top:8px}
   .pc img{width:52px;height:52px;object-fit:contain;border-radius:8px;border:1px solid var(--line)}
-  .pc .acts{margin-top:4px}
-  .pc .acts button[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff;text-decoration:line-through}
+  .pc .units{margin-top:4px}
   .pc .inp{margin-top:4px}
-  .stk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px}
-  .stk span{flex:1}
-  .stk button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
-  .stk button:disabled{opacity:.35}
-  .stk.out span{color:var(--muted)}
+  .units{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  .units span{font-weight:700;font-size:13px;color:var(--muted)}
+  .unit{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+  .unit.sold{background:#c0392b;border-color:#c0392b;color:#fff;text-decoration:line-through}
+  .unit.picked{outline:3px solid var(--ink);outline-offset:1px}
+  .sellbar{margin-top:8px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff}
+  .sellbar .yes{background:var(--ink);border-color:var(--ink);color:#fff}
   .stk-in{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:700}
   .stk-in span:first-child{min-width:110px}
   .stk-in .inp{width:90px}
@@ -125,22 +126,34 @@
     render();
   }
 
-  // To'plam donalari: sotilgan rangning yoshini bosib belgilanadi.
-  function pieceRows(p) {
-    if (!p.pieces || !p.pieces.length) return "";
-    return '<p class="hint">Donasi sotilsa, o\'sha rangning yoshini bosing:</p>' + p.pieces.map(pc => `
-      <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><small><b>${esc(pc.name)}</b>${pc.price ? " · " + som(pc.price) : ""}</small>
-        <div class="acts">${nubiSizes(p).map(s => `<button data-a="piece" data-id="${esc(p.id)}" data-pc="${esc(pc.id)}" data-s="${esc(s)}" aria-pressed="${(pc.soldSizes || []).includes(s)}">${esc(s || "Sotildi")}</button>`).join("")}</div></div></div>`).join("");
-  }
   // Har bir yoshdan nechta qolgani. Yozilmagan bo'lsa 1 ta deb hisoblanadi.
   const countOf = (p, s) => p.sold ? 0 : p.stock && p.stock[s] !== undefined ? p.stock[s] : 1;
-  function stockRows(p) {
-    if (p.soon || (p.pieces && p.pieces.length)) return "";
+  // Nechta sotilgani (qizil katakchalar).
+  const soldOf = (p, s) => p.soldQty && p.soldQty[s] !== undefined ? p.soldQty[s] : countOf(p, s) ? 0 : 1;
+
+  // "Sotildi" bosilgan tovar va tanlangan katakchalar.
+  let selling = null;
+  function box(p, key, label, sold) {
+    const picked = !!selling && selling.id === p.id && selling.picks.has(key);
+    return `<button class="unit${sold !== picked ? " sold" : ""}${picked ? " picked" : ""}" data-a="box" data-id="${esc(p.id)}" data-k="${esc(key)}" aria-pressed="${picked}">${esc(label)}</button>`;
+  }
+  // Har bir dona alohida katakcha: sotilgani qizil.
+  function units(p) {
+    if (p.soon) return "";
+    if (p.pieces && p.pieces.length) return p.pieces.map(pc => `
+      <div class="pc"><img src="${esc(pc.photo)}" alt=""><div><small><b>${esc(pc.name)}</b>${pc.price ? " · " + som(pc.price) : ""}</small>
+        <div class="units">${nubiSizes(p).map(s => box(p, JSON.stringify([pc.id, s]), s || "1 dona", (pc.soldSizes || []).includes(s))).join("")}</div></div></div>`).join("");
     return nubiSizes(p).map(s => {
-      const n = countOf(p, s), d = `data-a="stock" data-id="${esc(p.id)}" data-s="${esc(s)}"`;
-      return `<div class="stk${n ? "" : " out"}"><span><b>${esc(s || "Soni")}</b> — ${n ? n + " ta bor" : "tugadi"}</span>
-        <button ${d} data-d="-1" ${n ? "" : "disabled"}>1 ta sotildi</button><button ${d} data-d="1" aria-label="Bitta qo'shish">+1</button></div>`;
+      const left = countOf(p, s), sold = soldOf(p, s);
+      const boxes = Array.from({ length: sold + left }, (_, i) => box(p, JSON.stringify([s, i]), s || "1 dona", i < sold)).join("");
+      return boxes ? `<div class="units">${boxes}${sold + left > 1 ? `<span>${left ? left + " ta bor" : "hammasi sotildi"}</span>` : ""}</div>` : "";
     }).join("");
+  }
+  function sellBar(p) {
+    if (!selling || selling.id !== p.id) return "";
+    return `<div class="sellbar">${selling.picks.size
+      ? `<b>Saqlaymi?</b><div class="acts"><button class="yes" data-a="save" data-id="${esc(p.id)}">Ha, saqla</button><button data-a="cancel" data-id="${esc(p.id)}">Yo'q</button></div>`
+      : `<b>Nimalar sotilganini tanlang 👇</b><div class="acts"><button data-a="cancel" data-id="${esc(p.id)}">Bekor qilish</button></div>`}</div>`;
   }
   function render() {
     $("list").innerHTML = products.length ? products.map(p => `
@@ -149,9 +162,10 @@
         <div><b>${esc(p.name)}</b><small>${p.soon ? "YO'LDA" : som(p.price)}${nubiGone(p) ? " · HAMMASI SOTILDI" : ""}</small>
           <div class="acts">
             <button data-a="edit" data-id="${esc(p.id)}">Tahrirlash</button>
+            ${p.soon || nubiGone(p) ? "" : `<button data-a="sold" data-id="${esc(p.id)}">Sotildi</button>`}
             ${p.soon ? `<button data-a="arrived" data-id="${esc(p.id)}">Keldi — narx qo'yish</button>` : ""}
             <button data-a="del" data-id="${esc(p.id)}" class="danger">O'chirish</button>
-          </div>${stockRows(p)}${pieceRows(p)}</div><span></span>
+          </div>${sellBar(p)}${units(p)}</div><span></span>
       </div>`).join("") : '<p class="hint">Hali tovar yo\'q.</p>';
   }
   function drawPrev() {
@@ -224,7 +238,13 @@
         const i = list.findIndex(p => p.id === id);
         if (i < 0) return list.unshift({ ...item, sold: false });
         const old = list[i];
-        list[i] = { ...item, sold: item.stock ? false : old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
+        // Qizil katakchalar soni saqlanib qoladi.
+        let soldQty = old.soldQty;
+        if (item.stock) {
+          soldQty = {};
+          Object.keys(item.stock).forEach(v => soldQty[v] = nubiSizes(old).includes(v) ? soldOf(old, v) : 0);
+        }
+        list[i] = { ...item, soldQty, sold: item.stock ? false : old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }
@@ -266,36 +286,48 @@
       $("fStock").innerHTML = ""; drawStock(s => String(countOf(p, s)));
       drawPrev(); scrollTo({ top: 0, behavior: "smooth" }); return;
     }
-    if (b.dataset.a === "piece") {
-      const { pc, s } = b.dataset;
-      const sell = b.getAttribute("aria-pressed") !== "true";
-      try {
-        say("Saqlanmoqda…"); b.disabled = true;
-        await commit(list => {
-          const x = (list.find(y => y.id === p.id)?.pieces || []).find(y => y.id === pc); if (!x) return;
-          const rest = (x.soldSizes || []).filter(v => v !== s);
-          x.soldSizes = sell ? [...rest, s] : rest;
-        }, (sell ? "sotildi: " : "qaytarildi: ") + p.name);
-        say("Tayyor.");
-      } catch (err) { say(err.message); b.disabled = false; }
-      return;
+    if (b.dataset.a === "sold") { selling = { id: p.id, picks: new Set() }; render(); return; }
+    if (b.dataset.a === "cancel") { selling = null; render(); return; }
+    if (b.dataset.a === "box") {
+      if (!selling || selling.id !== p.id) selling = { id: p.id, picks: new Set() };
+      const k = b.dataset.k;
+      selling.picks.has(k) ? selling.picks.delete(k) : selling.picks.add(k);
+      render(); return;
     }
-    if (b.dataset.a === "stock") {
-      const { s } = b.dataset, d = +b.dataset.d;
+    if (b.dataset.a === "save") {
+      const job = selling; if (!job) return;
+      // Ekranda ko'ringan holat: qizil bo'lmagani sotiladi, qizili sotuvga qaytadi.
+      const picks = [...job.picks].map(k => {
+        const [a, c] = JSON.parse(k);
+        const wasSold = p.pieces && p.pieces.length
+          ? (p.pieces.find(x => x.id === a)?.soldSizes || []).includes(c)
+          : c < soldOf(p, a);
+        return { a, c, sell: !wasSold };
+      });
       try {
-        say("Saqlanmoqda…"); b.disabled = true;
+        say("Saqlanmoqda…"); b.disabled = true; selling = null;
         await commit(list => {
           const x = list.find(y => y.id === p.id); if (!x) return;
-          const stock = {};
-          nubiSizes(x).forEach(v => stock[v] = countOf(x, v));
-          stock[s] = Math.max(0, countOf(x, s) + d);
-          x.stock = stock; x.sold = false;
-        }, (d < 0 ? "sotildi: " : "qo'shildi: ") + p.name + (s ? " " + s : ""));
-        say("Tayyor.");
-      } catch (err) { say(err.message); b.disabled = false; }
+          if (x.pieces && x.pieces.length) {
+            picks.forEach(({ a, c, sell }) => {
+              const pc = x.pieces.find(y => y.id === a); if (!pc) return;
+              const rest = (pc.soldSizes || []).filter(v => v !== c);
+              pc.soldSizes = sell ? [...rest, c] : rest;
+            });
+            return;
+          }
+          const stock = {}, soldQty = {};
+          nubiSizes(x).forEach(v => { stock[v] = countOf(x, v); soldQty[v] = soldOf(x, v); });
+          picks.forEach(({ a, sell }) => {
+            if (sell ? !stock[a] : !soldQty[a]) return;
+            stock[a] += sell ? -1 : 1; soldQty[a] += sell ? 1 : -1;
+          });
+          x.stock = stock; x.soldQty = soldQty; x.sold = false;
+        }, (picks.some(x => x.sell) ? "sotildi: " : "qaytarildi: ") + p.name);
+        say("Saqlandi.");
+      } catch (err) { selling = job; render(); say(err.message); }
       return;
     }
-    if (b.dataset.a === "del" && !confirm(`«${p.name}» o'chirilsinmi?`)) return;
     if (b.dataset.a !== "del") return;
     try {
       say("Saqlanmoqda…");
