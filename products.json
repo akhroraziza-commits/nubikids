@@ -51,7 +51,10 @@
   ],
   "desc": "Carter's: ko'k yo'l-yo'l uzun yengli bodi va jigarrang ishton.",
   "photos": [
-   "img/crt-yolyol.jpg"
+   "img/crt-pcrtyolyol-1.jpg",
+   "img/crt-pcrtyolyol-2.jpg",
+   "img/crt-pcrtyolyol-3.jpg",
+   "img/crt-pcrtyolyol-4.jpg"
   ],
   "sold": false,
   "soon": true
@@ -74,7 +77,11 @@
   ],
   "desc": "Carter's: pryanik rasmli uzun yengli bodi va ishton, 3 talik komplekt.",
   "photos": [
-   "img/crt-gingerbread.jpg"
+   "img/crt-pcrtginger-1.jpg",
+   "img/crt-pcrtginger-2.jpg",
+   "img/crt-pcrtginger-3.jpg",
+   "img/crt-pcrtginger-4.jpg",
+   "img/crt-pcrtginger-5.jpg"
   ],
   "sold": false,
   "soon": true
@@ -96,7 +103,10 @@
   ],
   "desc": "Carter's: gulli teddy (yumshoq mex) ustki kiyimli 3 talik komplekt.",
   "photos": [
-   "img/crt-gulli-teddy.jpg"
+   "img/crt-pcrtgulli1-1.jpg",
+   "img/crt-pcrtgulli1-2.jpg",
+   "img/crt-pcrtgulli1-3.jpg",
+   "img/crt-pcrtgulli1-4.jpg"
   ],
   "sold": false,
   "soon": true
@@ -1176,11 +1186,10 @@
   ],
   "desc": "Carter's original. Bodilar va ishton.",
   "photos": [
-   "img/tg-154-1.jpg",
-   "img/tg-154-2.jpg",
-   "img/tg-154-3.jpg",
-   "img/tg-154-4.jpg",
-   "img/tg-154-5.jpg"
+   "img/crt-ptg0154-1.jpg",
+   "img/crt-ptg0154-2.jpg",
+   "img/crt-ptg0154-3.jpg",
+   "img/crt-ptg0154-4.jpg"
   ],
   "sold": false
  },
@@ -1201,9 +1210,8 @@
   ],
   "desc": "Carter's original. Kapyushonli kofta, bodi va ishton.",
   "photos": [
-   "img/tg-150-1.jpg",
-   "img/tg-150-2.jpg",
-   "img/tg-150-3.jpg"
+   "img/crt-ptg0150-1.jpg",
+   "img/crt-ptg0150-2.jpg"
   ],
   "sold": false
  },
@@ -1223,10 +1231,10 @@
   ],
   "desc": "Carter's original. Kapyushonli kofta, bodi va ishton.",
   "photos": [
-   "img/tg-145-1.jpg",
-   "img/tg-145-2.jpg",
-   "img/tg-145-3.jpg",
-   "img/tg-145-4.jpg"
+   "img/crt-ptg0145-1.jpg",
+   "img/crt-ptg0145-2.jpg",
+   "img/crt-ptg0145-3.jpg",
+   "img/crt-ptg0145-4.jpg"
   ],
   "sold": false
  },
