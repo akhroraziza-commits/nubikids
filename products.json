@@ -57,21 +57,21 @@
    {
     "id": "qizil",
     "name": "To'q qizil",
-    "photo": "img/hm-bodi-ishton.jpg",
+    "photo": "img/hm-bodi-qizil.jpg",
     "price": 130000,
     "soldSizes": []
    },
    {
     "id": "oq",
     "name": "Oq",
-    "photo": "img/hm-bodi-ishton.jpg",
+    "photo": "img/hm-bodi-oq.jpg",
     "price": 130000,
     "soldSizes": []
    },
    {
     "id": "pushti",
     "name": "Och pushti",
-    "photo": "img/hm-bodi-ishton.jpg",
+    "photo": "img/hm-bodi-pushti.jpg",
     "price": 130000,
     "soldSizes": []
    }
