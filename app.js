@@ -99,8 +99,19 @@
       ${withCart ? `<button class="barcart" data-cart>Savatcha${n ? ` <b>${n}</b>` : ""}</button>` : "<i></i>"}</div>`;
   };
 
+  // Statistika (Yandex Metrika): faqat nubi.uz'da sanaydi, ekranni yozib olmaydi.
+  if (C.metrika && /(^|\.)nubi\.uz$/.test(location.hostname)) {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const tag = document.createElement("script");
+    tag.async = true; tag.src = "https://mc.yandex.ru/metrika/tag.js";
+    document.head.appendChild(tag);
+    window.ym(C.metrika, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+  }
+  function track(goal, params) { if (window.ym) window.ym(C.metrika, "reachGoal", goal, params); }
   function openProduct(id) {
     const p = find(id); if (!p) return;
+    track("tovar", { tovar: p.name });
     const pieces = p.pieces || [];
     // piece = null bo'lsa butun to'plam tanlangan.
     let piece = pieces.length && !p.soon && !p.price ? pieces.find(x => x.price > 0 && !soldOut(p, x)) || null : null;
@@ -165,11 +176,13 @@
       const s = e.target.closest("[data-s]");
       if (s) { pickSize(s.dataset.s); draw(); return; }
       if (e.target.closest("#askBtn")) {
+        track("sorash", { tovar: p.name });
         const msg = `Assalomu alaykum! ${C.brand || "Nubikids"} saytida yo'lda kelayotgan «${p.name}${piece ? " — " + piece.name : ""}» qachon keladi va narxi qancha bo'ladi?${shown()[0] ? "\n\n" + photoLink(shown()[0]) : ""}`;
         window.open(C.telegram ? `https://t.me/${encodeURIComponent(C.telegram)}?text=${encodeURIComponent(msg)}` : `https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname)}&text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         return;
       }
       if (e.target.closest("#addBtn")) {
+        track("savatga", { tovar: p.name });
         const key = piece ? piece.id : "";
         const it = cart.find(i => i.id === p.id && i.size === (size || "") && (i.piece || "") === key);
         if (!it) cart.push({ id: p.id, size: size || "", piece: key, qty: 1 });
@@ -264,6 +277,7 @@
       openCart(); return;
     }
     if (e.target.closest("#orderBtn")) {
+      track("zakaz");
       const lines = cart.map((i, n) => { const p = line(i); return `${n + 1}) ${p.name}${i.size ? " — o'lcham " + i.size : ""} — ${i.qty} ta — ${som(p.price * i.qty)}${p.photo ? "\nRasmi: " + photoLink(p.photo) : ""}`; });
       const total = cart.reduce((s, i) => s + line(i).price * i.qty, 0);
       const note = $("note").value.trim();

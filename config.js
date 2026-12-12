@@ -5,6 +5,7 @@ window.NUBI = {
   phone: "",             // masalan: "+998 90 123 45 67"
   instagram: "",         // Instagram username (@ belgisisiz)
   delivery: "Toshkent bo'ylab yetkazib berish. Viloyatlarga pochta orqali.",
+  metrika: 115039798,          // Yandex Metrika hisoblagichi (tashriflar statistikasi)
   // Admin sahifa tovarlarni shu GitHub repoga yozadi:
   repo: { owner: "akhroraziza-commits", name: "nubikids", branch: "main" }
 };
