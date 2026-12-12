@@ -309,7 +309,9 @@
     "name": "To'q qizil",
     "photo": "img/hm-bodi-qizil.jpg",
     "price": 130000,
-    "soldSizes": []
+    "soldSizes": [
+     "4-6 oy"
+    ]
    },
    {
     "id": "oq",
@@ -323,7 +325,9 @@
     "name": "Och pushti",
     "photo": "img/hm-bodi-pushti.jpg",
     "price": 130000,
-    "soldSizes": []
+    "soldSizes": [
+     "6-9 oy"
+    ]
    }
   ]
  },
