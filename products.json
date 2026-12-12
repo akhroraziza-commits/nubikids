@@ -742,6 +742,8 @@
    "Chaqaloqlar"
   ],
   "sizes": [
+   "9-12 oy",
+   "12-18 oy",
    "18-24 oy"
   ],
   "desc": "Carter's original. 2 ta bodi va 1 ta ishton.",
@@ -751,9 +753,13 @@
   ],
   "sold": false,
   "stock": {
+   "9-12 oy": 0,
+   "12-18 oy": 0,
    "18-24 oy": 1
   },
   "soldQty": {
+   "9-12 oy": 1,
+   "12-18 oy": 1,
    "18-24 oy": 0
   }
  },
