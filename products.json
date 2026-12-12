@@ -1,5 +1,153 @@
 [
  {
+  "id": "phmkofta01",
+  "name": "Yurakchali kofta",
+  "brand": "H&M",
+  "price": 110000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "H&M pushti trikotaj kofta, qizil yurakchalar bilan.\nYumshoq va issiq.",
+  "photos": [
+   "img/hm-yurakli-kofta.jpg",
+   "img/hm-yurakli-kofta-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "phmkomplekt",
+  "name": "Trikotaj kofta va ishton",
+  "brand": "H&M",
+  "price": 210000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "9-12 oy"
+  ],
+  "desc": "H&M och jigarrang trikotaj komplekt: kofta va ishton.\nPaxtali, yumshoq.",
+  "photos": [
+   "img/hm-trikotaj-komplekt.jpg",
+   "img/hm-trikotaj-komplekt-2.jpg",
+   "img/hm-trikotaj-komplekt-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "9-12 oy": 1
+  },
+  "soldQty": {
+   "9-12 oy": 0
+  }
+ },
+ {
+  "id": "phmteddy01",
+  "name": "Teddy kurtka",
+  "brand": "H&M",
+  "price": 185000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "3-4 yosh"
+  ],
+  "desc": "H&M oq-krem rangli teddy kurtka. Yumshoq va issiq.",
+  "photos": [
+   "img/hm-teddy-kurtka.jpg",
+   "img/hm-teddy-kurtka-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-4 yosh": 1
+  },
+  "soldQty": {
+   "3-4 yosh": 0
+  }
+ },
+ {
+  "id": "phmshapka01",
+  "name": "Krem rang trikotaj shapka",
+  "brand": "H&M",
+  "price": 95000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "1-2 yosh",
+   "2-4 yosh"
+  ],
+  "desc": "H&M qaytarma milkli trikotaj shapka, krem rangda.",
+  "photos": [
+   "img/hm-shapka-krem.jpg",
+   "img/hm-shapka-krem-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "1-2 yosh": 2,
+   "2-4 yosh": 3
+  },
+  "soldQty": {
+   "1-2 yosh": 0,
+   "2-4 yosh": 0
+  }
+ },
+ {
+  "id": "phmquloq01",
+  "name": "Quloqchali shapka, 2 talik",
+  "brand": "H&M",
+  "price": 110000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-6 oy",
+   "6-12 oy",
+   "1-2 yosh"
+  ],
+  "desc": "H&M paxtali quloqchali shapkalar: biri hayvonchali oq, ikkinchisi och yashil.",
+  "photos": [
+   "img/hm-quloqli-shapka.jpg",
+   "img/hm-quloqli-shapka-2.jpg"
+  ],
+  "sold": false,
+  "pieceNote": "Bitta shapka 55 000 so'm. Ikkalasi birga: 110 000 so'm.",
+  "pieces": [
+   {
+    "id": "oq",
+    "name": "Hayvonchali",
+    "photo": "img/hm-quloqli-oq.jpg",
+    "price": 55000,
+    "soldSizes": []
+   },
+   {
+    "id": "yashil",
+    "name": "Och yashil",
+    "photo": "img/hm-quloqli-yashil.jpg",
+    "price": 55000,
+    "soldSizes": []
+   }
+  ]
+ },
+ {
   "id": "phmkoylak1",
   "name": "Qizil bantikli ko'ylak",
   "price": 135000,
