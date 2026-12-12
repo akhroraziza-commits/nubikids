@@ -1,5 +1,73 @@
 [
  {
+  "id": "pcrtyolyol",
+  "name": "Yo'l-yo'l bodi va ishton komplekti",
+  "brand": "Carter's",
+  "price": 0,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar",
+   "Chaqaloqlar"
+  ],
+  "sizes": [
+   "6-9 oy",
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "Carter's: ko'k yo'l-yo'l uzun yengli bodi va jigarrang ishton.",
+  "photos": [
+   "img/crt-yolyol.jpg"
+  ],
+  "sold": false,
+  "soon": true
+ },
+ {
+  "id": "pcrtginger",
+  "name": "Yangi yil komplekti, 3 talik (pryanik)",
+  "brand": "Carter's",
+  "price": 0,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "Carter's: pryanik rasmli uzun yengli bodi va ishton, 3 talik komplekt.",
+  "photos": [
+   "img/crt-gingerbread.jpg"
+  ],
+  "sold": false,
+  "soon": true
+ },
+ {
+  "id": "pcrtgulli1",
+  "name": "Gulli teddy komplekt, 3 talik",
+  "brand": "Carter's",
+  "price": 0,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar",
+   "Chaqaloqlar"
+  ],
+  "sizes": [
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "Carter's: gulli teddy (yumshoq mex) ustki kiyimli 3 talik komplekt.",
+  "photos": [
+   "img/crt-gulli-teddy.jpg"
+  ],
+  "sold": false,
+  "soon": true
+ },
+ {
   "id": "phmkofta01",
   "name": "Yurakchali kofta",
   "brand": "H&M",
@@ -546,5 +614,1170 @@
   ],
   "sold": false,
   "brand": "H&M"
+ },
+ {
+  "id": "ptg0302",
+  "name": "Trikotaj shapka (donasi)",
+  "brand": "George",
+  "price": 70000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "1-3 yosh"
+  ],
+  "desc": "George original. George trikotaj shapka.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-302-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "1-3 yosh": 3
+  },
+  "soldQty": {
+   "1-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0290",
+  "name": "Pushti yoqali oq koftacha",
+  "brand": "George",
+  "price": 100000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "George original.",
+  "photos": [
+   "img/tg-290-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0288",
+  "name": "Leopard gulli issiq kurtka",
+  "brand": "George",
+  "price": 370000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "George original. Qalpoqli, belbog'li issiq kurtka.",
+  "photos": [
+   "img/tg-288-1.jpg",
+   "img/tg-288-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0285",
+  "name": "Pushti trikotaj shapka",
+  "brand": "George",
+  "price": 70000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "1-3 yosh",
+   "4-8 yosh"
+  ],
+  "desc": "George original.",
+  "photos": [
+   "img/tg-285-1.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0284",
+  "name": "Sutrang yengil koftacha",
+  "brand": "George",
+  "price": 90000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "George original.",
+  "photos": [
+   "img/tg-284-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0257",
+  "name": "Pushti komplekt, 3 talik",
+  "brand": "Carter's",
+  "price": 175000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar",
+   "Chaqaloqlar"
+  ],
+  "sizes": [
+   "18-24 oy"
+  ],
+  "desc": "Carter's original. 2 ta bodi va 1 ta ishton.",
+  "photos": [
+   "img/tg-257-1.jpg",
+   "img/tg-257-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "18-24 oy": 1
+  },
+  "soldQty": {
+   "18-24 oy": 0
+  }
+ },
+ {
+  "id": "ptg0254",
+  "name": "Rasmli paypoq",
+  "brand": "H&M",
+  "price": 20000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "34-36 razmer"
+  ],
+  "desc": "H&M original. 34-36 razmer oyoq uchun.",
+  "photos": [
+   "img/tg-254-1.jpg",
+   "img/tg-254-2.jpg",
+   "img/tg-254-3.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0247",
+  "name": "Quloqchali oq shapka",
+  "brand": "Tu Baby",
+  "price": 45000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-12 oy"
+  ],
+  "desc": "Tu Baby original.",
+  "photos": [
+   "img/tg-247-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-12 oy": 1
+  },
+  "soldQty": {
+   "6-12 oy": 0
+  }
+ },
+ {
+  "id": "ptg0245",
+  "name": "Uzun yengli bodi",
+  "brand": "Tu Baby",
+  "price": 50000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "9-12 oy"
+  ],
+  "desc": "Tu Baby original.",
+  "photos": [
+   "img/tg-245-1.jpg",
+   "img/tg-245-2.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0240",
+  "name": "Bolalar pijamasi: kofta va ishton",
+  "brand": "Tu Baby",
+  "price": 130000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "Tu Baby original. Kofta va ishton komplekti.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-240-1.jpg",
+   "img/tg-240-2.jpg",
+   "img/tg-240-3.jpg",
+   "img/tg-240-4.jpg",
+   "img/tg-240-5.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0238",
+  "name": "Kulrang gulli pijama",
+  "brand": "Tu Baby",
+  "price": 130000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "Tu Baby original. Kofta va ishton komplekti.",
+  "photos": [
+   "img/tg-238-1.jpg",
+   "img/tg-238-2.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0236",
+  "name": "Pushti slip",
+  "brand": "George",
+  "price": 100000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "George original. Oyoqchali slip.",
+  "photos": [
+   "img/tg-236-1.jpg",
+   "img/tg-236-2.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0225",
+  "name": "Yoqali bodi va ishton komplekti",
+  "brand": "George",
+  "price": 120000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy",
+   "9-12 oy",
+   "12-18 oy"
+  ],
+  "desc": "George original. Bodi va ishton.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-225-1.jpg",
+   "img/tg-225-2.jpg",
+   "img/tg-225-3.jpg",
+   "img/tg-225-4.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0224",
+  "name": "Pushti trikotaj kofta va ishton",
+  "brand": "George",
+  "price": 230000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "George original.",
+  "photos": [
+   "img/tg-224-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-9 oy": 1
+  },
+  "soldQty": {
+   "6-9 oy": 0
+  }
+ },
+ {
+  "id": "ptg0219",
+  "name": "Qizlar pijamasi: kofta va ishton",
+  "brand": "George",
+  "price": 130000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "George original. 92-98 sm. Kofta va ishton komplekti.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-219-1.jpg",
+   "img/tg-219-2.jpg",
+   "img/tg-219-3.jpg",
+   "img/tg-219-4.jpg",
+   "img/tg-219-5.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0216",
+  "name": "Koinot rasmli slip (donasi)",
+  "brand": "H&M",
+  "price": 145000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "H&M original. Zamokli slip.\n2 tasi birga: 290 000 so'm.",
+  "photos": [
+   "img/tg-216-1.jpg",
+   "img/tg-216-2.jpg",
+   "img/tg-216-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-9 oy": 2
+  },
+  "soldQty": {
+   "6-9 oy": 0
+  }
+ },
+ {
+  "id": "ptg0213",
+  "name": "Uzun yengli bodi (donasi)",
+  "brand": "H&M",
+  "price": 60000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "9-12 oy",
+   "12-18 oy"
+  ],
+  "desc": "H&M original. 5 tasi birga: 280 000 so'm.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-213-1.jpg",
+   "img/tg-213-2.jpg",
+   "img/tg-213-3.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0207",
+  "name": "Trikotaj kolgotka (donasi)",
+  "brand": "H&M",
+  "price": 70000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-4 yosh"
+  ],
+  "desc": "H&M original. 2 tasi birga: 140 000 so'm.",
+  "photos": [
+   "img/tg-207-1.jpg",
+   "img/tg-207-2.jpg",
+   "img/tg-207-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-4 yosh": 2
+  },
+  "soldQty": {
+   "2-4 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0204",
+  "name": "Rubchik kolgotka (donasi)",
+  "brand": "H&M",
+  "price": 100000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "H&M original. 2 tasi birga: 200 000 so'm.",
+  "photos": [
+   "img/tg-204-1.jpg",
+   "img/tg-204-2.jpg",
+   "img/tg-204-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 2
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0197",
+  "name": "Pushti gilosli komplekt",
+  "brand": "H&M",
+  "price": 195000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "H&M original. Kofta va ishton.",
+  "photos": [
+   "img/tg-197-1.jpg",
+   "img/tg-197-2.jpg",
+   "img/tg-197-3.jpg",
+   "img/tg-197-4.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0178",
+  "name": "Yakkashoxli pijama (donasi)",
+  "brand": "Carter's",
+  "price": 110000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "5-6 yosh"
+  ],
+  "desc": "Carter's original. 2 tasi birga: 220 000 so'm.",
+  "photos": [
+   "img/tg-178-1.jpg",
+   "img/tg-178-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "5-6 yosh": 2
+  },
+  "soldQty": {
+   "5-6 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0169",
+  "name": "Leopard gulli krossovka",
+  "brand": "H&M",
+  "price": 240000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "22 razmer"
+  ],
+  "desc": "H&M original. Yopishqoq tasmali.",
+  "photos": [
+   "img/tg-169-1.jpg",
+   "img/tg-169-2.jpg",
+   "img/tg-169-3.jpg",
+   "img/tg-169-4.jpg",
+   "img/tg-169-5.jpg",
+   "img/tg-169-6.jpg",
+   "img/tg-169-7.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "22 razmer": 1
+  },
+  "soldQty": {
+   "22 razmer": 0
+  }
+ },
+ {
+  "id": "ptg0154",
+  "name": "Ayiqchali komplekt",
+  "brand": "Carter's",
+  "price": 175000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "9-12 oy",
+   "12-18 oy",
+   "18-24 oy"
+  ],
+  "desc": "Carter's original. Bodilar va ishton.",
+  "photos": [
+   "img/tg-154-1.jpg",
+   "img/tg-154-2.jpg",
+   "img/tg-154-3.jpg",
+   "img/tg-154-4.jpg",
+   "img/tg-154-5.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0150",
+  "name": "Ayiqchali komplekt, kapyushonli",
+  "brand": "Carter's",
+  "price": 200000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy",
+   "9-12 oy"
+  ],
+  "desc": "Carter's original. Kapyushonli kofta, bodi va ishton.",
+  "photos": [
+   "img/tg-150-1.jpg",
+   "img/tg-150-2.jpg",
+   "img/tg-150-3.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0145",
+  "name": "Sutrang komplekt, kapyushonli",
+  "brand": "Carter's",
+  "price": 200000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "Carter's original. Kapyushonli kofta, bodi va ishton.",
+  "photos": [
+   "img/tg-145-1.jpg",
+   "img/tg-145-2.jpg",
+   "img/tg-145-3.jpg",
+   "img/tg-145-4.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0139",
+  "name": "Gulli slip",
+  "brand": "Next",
+  "price": 170000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "Next original. Oyoqchali slip.",
+  "photos": [
+   "img/tg-139-1.jpg",
+   "img/tg-139-2.jpg",
+   "img/tg-139-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-9 oy": 1
+  },
+  "soldQty": {
+   "6-9 oy": 0
+  }
+ },
+ {
+  "id": "ptg0125",
+  "name": "Kulrang zamokli kofta",
+  "brand": "Next",
+  "price": 210000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "12-18 oy"
+  ],
+  "desc": "Next original.",
+  "photos": [
+   "img/tg-125-1.jpg",
+   "img/tg-125-2.jpg",
+   "img/tg-125-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "12-18 oy": 1
+  },
+  "soldQty": {
+   "12-18 oy": 0
+  }
+ },
+ {
+  "id": "ptg0122",
+  "name": "To'q kulrang komplekt, 3 talik",
+  "brand": "Next",
+  "price": 320000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar",
+   "Chaqaloqlar"
+  ],
+  "sizes": [
+   "18-24 oy"
+  ],
+  "desc": "Next original. Kofta, ishton va bodi.",
+  "photos": [
+   "img/tg-122-1.jpg",
+   "img/tg-122-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "18-24 oy": 1
+  },
+  "soldQty": {
+   "18-24 oy": 0
+  }
+ },
+ {
+  "id": "ptg0116",
+  "name": "Rasmli oq slip",
+  "brand": "Next",
+  "price": 150000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "3-6 oy"
+  ],
+  "desc": "Next original. Oyoqchali slip.",
+  "photos": [
+   "img/tg-116-1.jpg",
+   "img/tg-116-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-6 oy": 1
+  },
+  "soldQty": {
+   "3-6 oy": 0
+  }
+ },
+ {
+  "id": "ptg0113",
+  "name": "Havorang yo'l-yo'l slip",
+  "brand": "Next",
+  "price": 160000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "3-6 oy"
+  ],
+  "desc": "Next original. Oyoqchali slip.",
+  "photos": [
+   "img/tg-113-1.jpg",
+   "img/tg-113-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-6 oy": 1
+  },
+  "soldQty": {
+   "3-6 oy": 0
+  }
+ },
+ {
+  "id": "ptg0109",
+  "name": "Slip, 3 talik",
+  "brand": "Next",
+  "price": 460000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "3-6 oy"
+  ],
+  "desc": "Next original. 3 ta oyoqchali slip.",
+  "photos": [
+   "img/tg-109-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-6 oy": 1
+  },
+  "soldQty": {
+   "3-6 oy": 0
+  }
+ },
+ {
+  "id": "ptg0084",
+  "name": "Jinsi kurtka",
+  "brand": "Next",
+  "price": 235000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3 yosh"
+  ],
+  "desc": "Next original. Kattaroq keladi.",
+  "photos": [
+   "img/tg-84-1.jpg",
+   "img/tg-84-2.jpg",
+   "img/tg-84-3.jpg",
+   "img/tg-84-4.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3 yosh": 1
+  },
+  "soldQty": {
+   "3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0080",
+  "name": "Gulli ko'ylak",
+  "brand": "Next",
+  "price": 220000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-4 yosh"
+  ],
+  "desc": "Next original. Kattaroq keladi.",
+  "photos": [
+   "img/tg-80-1.jpg",
+   "img/tg-80-2.jpg",
+   "img/tg-80-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-4 yosh": 1
+  },
+  "soldQty": {
+   "3-4 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0077",
+  "name": "To'q ko'k yubka",
+  "brand": "H&M",
+  "price": 180000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-8 yosh"
+  ],
+  "desc": "H&M original.",
+  "photos": [
+   "img/tg-77-1.jpg",
+   "img/tg-77-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-8 yosh": 1
+  },
+  "soldQty": {
+   "6-8 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0072",
+  "name": "Qizil bantikli kardigan",
+  "brand": "H&M",
+  "price": 215000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "8-10 yosh"
+  ],
+  "desc": "H&M original.",
+  "photos": [
+   "img/tg-72-1.jpg",
+   "img/tg-72-2.jpg",
+   "img/tg-72-3.jpg",
+   "img/tg-72-4.jpg",
+   "img/tg-72-5.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "8-10 yosh": 1
+  },
+  "soldQty": {
+   "8-10 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0066",
+  "name": "Kulrang losina",
+  "brand": "H&M",
+  "price": 40000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh"
+  ],
+  "desc": "H&M original. 100% paxta.",
+  "photos": [
+   "img/tg-66-1.jpg",
+   "img/tg-66-2.jpg",
+   "img/tg-66-3.jpg",
+   "img/tg-66-4.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "2-3 yosh": 1
+  },
+  "soldQty": {
+   "2-3 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0058",
+  "name": "Paypoq (donasi)",
+  "brand": "H&M",
+  "price": 20000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-5 yosh"
+  ],
+  "desc": "H&M original. 5 tasi birga: 95 000 so'm.",
+  "photos": [
+   "img/tg-58-1.jpg",
+   "img/tg-58-2.jpg",
+   "img/tg-58-3.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-5 yosh": 5
+  },
+  "soldQty": {
+   "3-5 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0055",
+  "name": "Mashinali bodi, 2 talik",
+  "brand": "H&M",
+  "price": 90000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "18-24 oy"
+  ],
+  "desc": "H&M original. 3 tasi: 130 000 so'm (Telegramda yozing).",
+  "photos": [
+   "img/tg-55-1.jpg",
+   "img/tg-55-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "18-24 oy": 1
+  },
+  "soldQty": {
+   "18-24 oy": 0
+  }
+ },
+ {
+  "id": "ptg0053",
+  "name": "Minni rasmli komplekt",
+  "brand": "H&M",
+  "price": 230000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "H&M original. Issiq astarli svitshot va ishton.",
+  "photos": [
+   "img/tg-53-1.jpg",
+   "img/tg-53-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-9 oy": 1
+  },
+  "soldQty": {
+   "6-9 oy": 0
+  }
+ },
+ {
+  "id": "ptg0051",
+  "name": "Dalmatin rasmli komplekt",
+  "brand": "H&M",
+  "price": 240000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar",
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "6-9 oy"
+  ],
+  "desc": "H&M original. Issiq astarli kofta va ishton.",
+  "photos": [
+   "img/tg-51-1.jpg",
+   "img/tg-51-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "6-9 oy": 1
+  },
+  "soldQty": {
+   "6-9 oy": 0
+  }
+ },
+ {
+  "id": "ptg0049",
+  "name": "Ishton, 2 talik",
+  "brand": "H&M",
+  "price": 120000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "O'g'il bolalar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "12-18 oy"
+  ],
+  "desc": "H&M original. 3 tasi: 170 000 so'm (Telegramda yozing).",
+  "photos": [
+   "img/tg-49-1.jpg",
+   "img/tg-49-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "12-18 oy": 1
+  },
+  "soldQty": {
+   "12-18 oy": 0
+  }
+ },
+ {
+  "id": "ptg0036",
+  "name": "Losina, 2 talik",
+  "brand": "George",
+  "price": 90000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "1,5-2 yosh"
+  ],
+  "desc": "George original. 3 tasi: 135 000 so'm, 5 tasi: 230 000 so'm (Telegramda yozing).\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-36-1.jpg",
+   "img/tg-36-2.jpg",
+   "img/tg-36-3.jpg",
+   "img/tg-36-4.jpg",
+   "img/tg-36-5.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "1,5-2 yosh": 2
+  },
+  "soldQty": {
+   "1,5-2 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0030",
+  "name": "Keng pochali ishton, 2 talik",
+  "brand": "George",
+  "price": 190000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "2-3 yosh",
+   "3-4 yosh"
+  ],
+  "desc": "George original.",
+  "photos": [
+   "img/tg-30-1.jpg",
+   "img/tg-30-2.jpg",
+   "img/tg-30-3.jpg",
+   "img/tg-30-4.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0027",
+  "name": "Uzun yengli bodi (donasi)",
+  "brand": "George",
+  "price": 45000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6 oy"
+  ],
+  "desc": "George original. 2 tasi birga: 90 000 so'm.",
+  "photos": [
+   "img/tg-27-1.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-6 oy": 5
+  },
+  "soldQty": {
+   "3-6 oy": 0
+  }
+ },
+ {
+  "id": "ptg0019",
+  "name": "Uzun yengli bodi (donasi)",
+  "brand": "Carter's",
+  "price": 65000,
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6 oy",
+   "12-18 oy"
+  ],
+  "desc": "Carter's original. 4 tasi birga: 260 000 so'm.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "photos": [
+   "img/tg-19-1.jpg",
+   "img/tg-19-2.jpg",
+   "img/tg-19-3.jpg",
+   "img/tg-19-4.jpg",
+   "img/tg-19-5.jpg"
+  ],
+  "sold": false
+ },
+ {
+  "id": "ptg0011",
+  "name": "Siyohrang komplekt",
+  "brand": "H&M",
+  "price": 145000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-4 yosh"
+  ],
+  "desc": "H&M original. Kofta va ishton. Kattaroq keladi.",
+  "photos": [
+   "img/tg-11-1.jpg",
+   "img/tg-11-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-4 yosh": 1
+  },
+  "soldQty": {
+   "3-4 yosh": 0
+  }
+ },
+ {
+  "id": "ptg0007",
+  "name": "Gulli paxtali kurtka",
+  "brand": "H&M",
+  "price": 165000,
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-4 yosh"
+  ],
+  "desc": "H&M original.",
+  "photos": [
+   "img/tg-7-1.jpg",
+   "img/tg-7-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-4 yosh": 1
+  },
+  "soldQty": {
+   "3-4 yosh": 0
+  }
  }
 ]
