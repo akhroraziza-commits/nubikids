@@ -1,5 +1,39 @@
 [
  {
+  "id": "phmrubashka",
+  "name": "Yo'l-yo'l rubashka",
+  "brand": "H&M",
+  "price": 135000,
+  "category": "O'g'il bolalar",
+  "cats": [
+   "O'g'il bolalar"
+  ],
+  "sizes": [
+   "3-4 yosh",
+   "4-5 yosh",
+   "5-6 yosh",
+   "6-7 yosh"
+  ],
+  "desc": "H&M original. Oq-yashil yo'l-yo'l, tik yoqali paxta rubashka.",
+  "photos": [
+   "img/hm-rubashka-1.jpg",
+   "img/hm-rubashka-2.jpg"
+  ],
+  "sold": false,
+  "stock": {
+   "3-4 yosh": 1,
+   "4-5 yosh": 1,
+   "5-6 yosh": 1,
+   "6-7 yosh": 1
+  },
+  "soldQty": {
+   "3-4 yosh": 0,
+   "4-5 yosh": 0,
+   "5-6 yosh": 0,
+   "6-7 yosh": 0
+  }
+ },
+ {
   "id": "pcrtyolyol",
   "name": "Yo'l-yo'l bodi va ishton komplekti",
   "brand": "Carter's",
