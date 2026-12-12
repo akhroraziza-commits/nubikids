@@ -1722,18 +1722,21 @@
    "Qizlar"
   ],
   "sizes": [
+   "2-3 yosh",
    "3-4 yosh"
   ],
   "desc": "H&M original. Kofta va ishton. Kattaroq keladi.",
   "photos": [
-   "img/tg-11-1.jpg",
-   "img/tg-11-2.jpg"
+   "img/hm-siyoh-komplekt-1.jpg",
+   "img/hm-siyoh-komplekt-2.jpg"
   ],
   "sold": false,
   "stock": {
+   "2-3 yosh": 0,
    "3-4 yosh": 1
   },
   "soldQty": {
+   "2-3 yosh": 1,
    "3-4 yosh": 0
   }
  },
@@ -1747,18 +1750,21 @@
    "Qizlar"
   ],
   "sizes": [
+   "2-3 yosh",
    "3-4 yosh"
   ],
   "desc": "H&M original.",
   "photos": [
-   "img/tg-7-1.jpg",
-   "img/tg-7-2.jpg"
+   "img/hm-gulli-kurtka-1.jpg",
+   "img/hm-gulli-kurtka-2.jpg"
   ],
   "sold": false,
   "stock": {
+   "2-3 yosh": 0,
    "3-4 yosh": 1
   },
   "soldQty": {
+   "2-3 yosh": 1,
    "3-4 yosh": 0
   }
  }
