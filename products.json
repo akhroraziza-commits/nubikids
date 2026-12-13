@@ -1873,7 +1873,9 @@
     "name": "Pushti, tulkichali",
     "photo": "img/tg-19-2.jpg",
     "price": 65000,
-    "soldSizes": []
+    "soldSizes": [
+     "12-18 oy"
+    ]
    },
    {
     "id": "koala",
@@ -1894,7 +1896,9 @@
     "name": "Pushti, gulli",
     "photo": "img/crt-bodi4-gulli.jpg",
     "price": 65000,
-    "soldSizes": []
+    "soldSizes": [
+     "12-18 oy"
+    ]
    }
   ]
  },
