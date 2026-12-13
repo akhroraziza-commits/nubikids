@@ -1,7 +1,7 @@
 [
  {
   "id": "pmxlhf42a",
-  "name": "Hm",
+  "name": "Yakkashoxli paypoq",
   "price": 20000,
   "brand": "H&M",
   "category": "Qizlar",
@@ -11,11 +11,11 @@
   "sizes": [
    "34-36 razmer"
   ],
-  "desc": "Hm",
+  "desc": "H&M original. Yumshoq paxtali, chetlari burmali, yakkashox va yurakcha rasmli paypoq. 34-36 razmer.",
   "photos": [
    "img/pmxlhf42a-mxlhf42a0.jpg",
-   "img/pmxlhf42a-mxlhf5wa1.jpg",
-   "img/pmxlhf42a-mxlhf7id2.jpg"
+   "img/pmxlhf42a-mxlhf5wa1-t.jpg",
+   "img/pmxlhf42a-mxlhf7id2-t.jpg"
   ],
   "stock": {
    "34-36 razmer": 1
@@ -24,8 +24,8 @@
  },
  {
   "id": "pmxlhdjtv",
-  "name": "HM",
-  "price": 50000,
+  "name": "Qulupnayli bodi (donasi)",
+  "price": 0,
   "brand": "H&M",
   "category": "Chaqaloqlar",
   "cats": [
@@ -33,17 +33,32 @@
    "Qizlar"
   ],
   "sizes": [
-   "4-6"
+   "4-6 oy"
   ],
-  "desc": "HM",
+  "desc": "H&M original, organik paxta. Qisqa yengli, yoqasi nafis to'rli bodi. 4-6 oylik qizaloqlar uchun.",
   "photos": [
    "img/pmxlhdjtv-mxlhdjtv0.jpg",
-   "img/pmxlhdjtv-mxlhdlhb1.jpg"
+   "img/pmxlhdjtv-mxlhdlhb1-t.jpg"
   ],
-  "stock": {
-   "4-6": 1
-  },
-  "sold": false
+  "sold": false,
+  "pieces": [
+   {
+    "id": "pushti",
+    "name": "Pushti, qulupnayli",
+    "photo": "img/hm-qulupnay-pushti.jpg",
+    "price": 50000,
+    "soldSizes": []
+   },
+   {
+    "id": "oq",
+    "name": "Oq",
+    "photo": "img/hm-qulupnay-oq.jpg",
+    "price": 50000,
+    "soldSizes": [
+     "4-6 oy"
+    ]
+   }
+  ]
  },
  {
   "id": "pmxlhbdnw",
