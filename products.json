@@ -1,5 +1,28 @@
 [
  {
+  "id": "pmxlh5nen",
+  "name": "Carters",
+  "price": 270000,
+  "brand": "Carter's",
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "3 yosh"
+  ],
+  "desc": "Vetrovka",
+  "photos": [
+   "img/pmxlh5nen-mxlh5nen0.jpg",
+   "img/pmxlh5nen-mxlh5pcl1.jpg",
+   "img/pmxlh5nen-mxlh5qoy2.jpg"
+  ],
+  "stock": {
+   "3 yosh": 1
+  },
+  "sold": false
+ },
+ {
   "id": "phmrubashka",
   "name": "Yo'l-yo'l rubashka",
   "brand": "H&M",
