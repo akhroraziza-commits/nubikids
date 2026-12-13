@@ -37,22 +37,22 @@
   ],
   "desc": "H&M original, organik paxta. Qisqa yengli, yoqasi nafis to'rli bodi. 4-6 oylik qizaloqlar uchun.",
   "photos": [
-   "img/pmxlhdjtv-mxlhdjtv0.jpg",
-   "img/pmxlhdjtv-mxlhdlhb1-t.jpg"
+   "img/hm-bodi-kalta-pushti.jpg",
+   "img/hm-bodi-kalta-oq.jpg"
   ],
   "sold": false,
   "pieces": [
    {
     "id": "pushti",
     "name": "Pushti, qulupnayli",
-    "photo": "img/hm-qulupnay-pushti.jpg",
+    "photo": "img/hm-bodi-kalta-pushti.jpg",
     "price": 50000,
     "soldSizes": []
    },
    {
     "id": "oq",
     "name": "Oq",
-    "photo": "img/hm-qulupnay-oq.jpg",
+    "photo": "img/hm-bodi-kalta-oq.jpg",
     "price": 50000,
     "soldSizes": [
      "4-6 oy"
