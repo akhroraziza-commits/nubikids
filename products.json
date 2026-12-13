@@ -1,5 +1,28 @@
 [
  {
+  "id": "pmxlhf42a",
+  "name": "Hm",
+  "price": 20000,
+  "brand": "H&M",
+  "category": "Qizlar",
+  "cats": [
+   "Qizlar"
+  ],
+  "sizes": [
+   "34-36 razmer"
+  ],
+  "desc": "Hm",
+  "photos": [
+   "img/pmxlhf42a-mxlhf42a0.jpg",
+   "img/pmxlhf42a-mxlhf5wa1.jpg",
+   "img/pmxlhf42a-mxlhf7id2.jpg"
+  ],
+  "stock": {
+   "34-36 razmer": 1
+  },
+  "sold": false
+ },
+ {
   "id": "pmxlhdjtv",
   "name": "HM",
   "price": 50000,
