@@ -1846,9 +1846,9 @@
  },
  {
   "id": "ptg0019",
-  "name": "Uzun yengli bodi (donasi)",
+  "name": "Bodi nabori, 4 talik",
   "brand": "Carter's",
-  "price": 0,
+  "price": 260000,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
@@ -1858,13 +1858,13 @@
    "3-6 oy",
    "12-18 oy"
   ],
-  "desc": "Carter's original, uzun yengli paxta bodi. 4 xil: tulkichali, koalali va ikkita gulli. Har biri alohida sotiladi.",
+  "desc": "Carter's original, uzun yengli paxta bodi.\nBodi nabori (4 tasi): 260 000 so'm.\nDonaga: 65 000 so'mdan.",
   "photos": [
+   "img/tg-19-1.jpg",
    "img/tg-19-2.jpg",
-   "img/crt-bodi4-koala.jpg",
-   "img/crt-bodi4-krem.jpg",
-   "img/crt-bodi4-gulli.jpg",
-   "img/tg-19-1.jpg"
+   "img/tg-19-3.jpg",
+   "img/tg-19-4.jpg",
+   "img/tg-19-5.jpg"
   ],
   "sold": false,
   "pieces": [
