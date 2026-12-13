@@ -1848,7 +1848,7 @@
   "id": "ptg0019",
   "name": "Uzun yengli bodi (donasi)",
   "brand": "Carter's",
-  "price": 65000,
+  "price": 0,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
@@ -1858,15 +1858,45 @@
    "3-6 oy",
    "12-18 oy"
   ],
-  "desc": "Carter's original. 4 tasi birga: 260 000 so'm.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "desc": "Carter's original, uzun yengli paxta bodi. 4 xil: tulkichali, koalali va ikkita gulli. Har biri alohida sotiladi.",
   "photos": [
-   "img/tg-19-1.jpg",
    "img/tg-19-2.jpg",
-   "img/tg-19-3.jpg",
-   "img/tg-19-4.jpg",
-   "img/tg-19-5.jpg"
+   "img/crt-bodi4-koala.jpg",
+   "img/crt-bodi4-krem.jpg",
+   "img/crt-bodi4-gulli.jpg",
+   "img/tg-19-1.jpg"
   ],
-  "sold": false
+  "sold": false,
+  "pieces": [
+   {
+    "id": "tulki",
+    "name": "Pushti, tulkichali",
+    "photo": "img/tg-19-2.jpg",
+    "price": 65000,
+    "soldSizes": []
+   },
+   {
+    "id": "koala",
+    "name": "Kulrang, koalali",
+    "photo": "img/crt-bodi4-koala.jpg",
+    "price": 65000,
+    "soldSizes": []
+   },
+   {
+    "id": "krem",
+    "name": "Krem, gulli",
+    "photo": "img/crt-bodi4-krem.jpg",
+    "price": 65000,
+    "soldSizes": []
+   },
+   {
+    "id": "gulli",
+    "name": "Pushti, gulli",
+    "photo": "img/crt-bodi4-gulli.jpg",
+    "price": 65000,
+    "soldSizes": []
+   }
+  ]
  },
  {
   "id": "ptg0011",
