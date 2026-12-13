@@ -1,7 +1,7 @@
 [
  {
   "id": "pmxlhbdnw",
-  "name": "Carters",
+  "name": "Shaftoli rasmli yozgi komplekt, 3 talik",
   "price": 160000,
   "brand": "Carter's",
   "category": "Chaqaloqlar",
@@ -10,18 +10,18 @@
    "Qizlar"
   ],
   "sizes": [
-   "3-6"
+   "3-6 oy"
   ],
-  "desc": "Carters",
+  "desc": "Carter's original. 3 talik yozgi komplekt: shaftoli rasmli havorang koftacha va shortik, shaftoli rang lyamkali bodi. Yelkalari burmali, juda nafis. 3-6 oylik qizaloqlar uchun.",
   "photos": [
-   "img/pmxlhbdnw-mxlhbdnw0.jpg",
-   "img/pmxlhbdnw-mxlhbfht1.jpg",
-   "img/pmxlhbdnw-mxlhbgra2.jpg",
-   "img/pmxlhbdnw-mxlhbi143.jpg",
-   "img/pmxlhbdnw-mxlhbjg24.jpg"
+   "img/pmxlhbdnw-mxlhbdnw0-t.jpg",
+   "img/pmxlhbdnw-mxlhbfht1-t.jpg",
+   "img/pmxlhbdnw-mxlhbgra2-t.jpg",
+   "img/pmxlhbdnw-mxlhbi143-t.jpg",
+   "img/pmxlhbdnw-mxlhbjg24-t.jpg"
   ],
   "stock": {
-   "3-6": 1
+   "3-6 oy": 1
   },
   "sold": false
  },
