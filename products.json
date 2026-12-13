@@ -1,5 +1,31 @@
 [
  {
+  "id": "pmxlhbdnw",
+  "name": "Carters",
+  "price": 160000,
+  "brand": "Carter's",
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6"
+  ],
+  "desc": "Carters",
+  "photos": [
+   "img/pmxlhbdnw-mxlhbdnw0.jpg",
+   "img/pmxlhbdnw-mxlhbfht1.jpg",
+   "img/pmxlhbdnw-mxlhbgra2.jpg",
+   "img/pmxlhbdnw-mxlhbi143.jpg",
+   "img/pmxlhbdnw-mxlhbjg24.jpg"
+  ],
+  "stock": {
+   "3-6": 1
+  },
+  "sold": false
+ },
+ {
   "id": "pmxlh5nen",
   "name": "Sariq gulli vetrovka",
   "price": 270000,
