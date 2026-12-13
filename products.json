@@ -1,5 +1,28 @@
 [
  {
+  "id": "pmxlhdjtv",
+  "name": "HM",
+  "price": 50000,
+  "brand": "H&M",
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "4-6"
+  ],
+  "desc": "HM",
+  "photos": [
+   "img/pmxlhdjtv-mxlhdjtv0.jpg",
+   "img/pmxlhdjtv-mxlhdlhb1.jpg"
+  ],
+  "stock": {
+   "4-6": 1
+  },
+  "sold": false
+ },
+ {
   "id": "pmxlhbdnw",
   "name": "Shaftoli rasmli yozgi komplekt, 3 talik",
   "price": 160000,
