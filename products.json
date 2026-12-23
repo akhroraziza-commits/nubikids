@@ -555,9 +555,8 @@
  {
   "id": "ptuslip1",
   "name": "Peter Rabbit yangi yil slipi, 2 talik",
+  "price": 200000,
   "brand": "Tu Baby",
-  "price": 0,
-  "soon": true,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
@@ -580,14 +579,14 @@
     "id": "qizil",
     "name": "To'q qizil",
     "photo": "img/tu-peter-rabbit-qizil.jpg",
-    "price": 0,
+    "price": 100000,
     "soldSizes": []
    },
    {
     "id": "gulli",
     "name": "Mayda gulli",
     "photo": "img/tu-peter-rabbit-gulli.jpg",
-    "price": 0,
+    "price": 100000,
     "soldSizes": []
    }
   ]
