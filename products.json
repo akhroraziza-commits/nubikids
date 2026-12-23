@@ -650,8 +650,7 @@
     "photo": "img/tu-bodi-kok-toqkok-yulduz.jpg",
     "price": 35000,
     "soldSizes": [
-     "9-12 oy",
-     "6-9 oy"
+     "9-12 oy"
     ]
    },
    {
@@ -660,7 +659,8 @@
     "photo": "img/tu-bodi-kok-sutrang.jpg",
     "price": 35000,
     "soldSizes": [
-     "9-12 oy"
+     "9-12 oy",
+     "6-9 oy"
     ]
    },
    {
