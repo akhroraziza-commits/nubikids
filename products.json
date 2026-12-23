@@ -649,35 +649,45 @@
     "name": "To'q ko'k yulduzli",
     "photo": "img/tu-bodi-kok-toqkok-yulduz.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "9-12 oy"
+    ]
    },
    {
     "id": "sutrang",
     "name": "Sutrang",
     "photo": "img/tu-bodi-kok-sutrang.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "9-12 oy"
+    ]
    },
    {
     "id": "yolli",
     "name": "Ko'k yo'l-yo'l",
     "photo": "img/tu-bodi-kok-yolli.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "9-12 oy"
+    ]
    },
    {
     "id": "toqkok",
     "name": "To'q ko'k",
     "photo": "img/tu-bodi-kok-toqkok.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "9-12 oy"
+    ]
    },
    {
     "id": "havorang-yulduz",
     "name": "Havorang yulduzli",
     "photo": "img/tu-bodi-kok-havorang-yulduz.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "9-12 oy"
+    ]
    }
   ]
  },
