@@ -596,9 +596,8 @@
  {
   "id": "ptuslip2",
   "name": "\"Eng zo'r sovg'a\" yangi yil slipi",
+  "price": 130000,
   "brand": "Tu Baby",
-  "price": 0,
-  "soon": true,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
@@ -613,6 +612,14 @@
   "photos": [
    "img/tu-sovga-slip.jpg"
   ],
+  "stock": {
+   "9-12 oy": 1,
+   "12-18 oy": 1
+  },
+  "soldQty": {
+   "9-12 oy": 0,
+   "12-18 oy": 0
+  },
   "sold": false
  },
  {
