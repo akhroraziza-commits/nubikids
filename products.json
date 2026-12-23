@@ -527,14 +527,18 @@
     "name": "Oq",
     "photo": "img/tu-bodi-pushti-oq.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "18-24 oy"
+    ]
    },
    {
     "id": "pushti",
     "name": "Pushti",
     "photo": "img/tu-bodi-pushti-pushti.jpg",
     "price": 35000,
-    "soldSizes": []
+    "soldSizes": [
+     "18-24 oy"
+    ]
    },
    {
     "id": "kok",
