@@ -493,9 +493,8 @@
  {
   "id": "ptubodi1",
   "name": "Uzun yengli bodi, 5 talik to'plam (pushti-ko'k)",
+  "price": 170000,
   "brand": "Tu Baby",
-  "price": 0,
-  "soon": true,
   "category": "Chaqaloqlar",
   "cats": [
    "Chaqaloqlar",
@@ -514,44 +513,44 @@
    "img/tu-bodi-pushti.jpg"
   ],
   "sold": false,
+  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin.",
   "pieces": [
    {
     "id": "pushti-yolli",
     "name": "Pushti yo'l-yo'l",
     "photo": "img/tu-bodi-pushti-pushti-yolli.jpg",
-    "price": 0,
+    "price": 35000,
     "soldSizes": []
    },
    {
     "id": "oq",
     "name": "Oq",
     "photo": "img/tu-bodi-pushti-oq.jpg",
-    "price": 0,
+    "price": 35000,
     "soldSizes": []
    },
    {
     "id": "pushti",
     "name": "Pushti",
     "photo": "img/tu-bodi-pushti-pushti.jpg",
-    "price": 0,
+    "price": 35000,
     "soldSizes": []
    },
    {
     "id": "kok",
     "name": "Ko'k",
     "photo": "img/tu-bodi-pushti-kok.jpg",
-    "price": 0,
+    "price": 35000,
     "soldSizes": []
    },
    {
     "id": "kok-yolli",
     "name": "Ko'k yo'l-yo'l",
     "photo": "img/tu-bodi-pushti-kok-yolli.jpg",
-    "price": 0,
+    "price": 35000,
     "soldSizes": []
    }
-  ],
-  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin."
+  ]
  },
  {
   "id": "ptuslip1",
