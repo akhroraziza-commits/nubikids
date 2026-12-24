@@ -18,7 +18,7 @@
   "desc": "To'plamda 5 ta uzun yengli bodi: to'q ko'k, havorang va sutrang; yulduzchali, yo'l-yo'l va bir rangli.\n100% paxta. Yelkasi keng ochiladi, pastida tugmachalari bor.\nHar kuni kiyishga juda mos.",
   "photos": [
    "img/tu-bodi-kok.jpg",
-   "img/pmxc27fyd-mxc27htj1.jpg"
+   "img/tu-org-kok-2.jpg"
   ],
   "sold": false,
   "pieceNote": "Dona rasmlari kompyuterda ishlangan, rangi va mayda detallari biroz farq qilishi mumkin.",
@@ -143,7 +143,8 @@
   ],
   "desc": "To'plamda 5 ta uzun yengli bodi: pushti, oq va ko'k ranglar, bir rangli va yo'l-yo'l.\nYelkasi keng ochiladi, kiydirish oson. Pastida tugmachalari bor, taglik almashtirishga qulay.\nHar kuni kiyishga juda mos.",
   "photos": [
-   "img/tu-bodi-pushti.jpg"
+   "img/tu-bodi-pushti.jpg",
+   "img/tu-org-pushtikok-2.jpg"
   ],
   "sold": false,
   "pieceNote": "Dona rasmlari kompyuterda ishlangan, rangi va mayda detallari biroz farq qilishi mumkin.",
@@ -206,7 +207,8 @@
   ],
   "desc": "Qizil-oq katakli bayramona slip. Ko'kragida bantik va \"Best Gift Ever\" yorlig'i bor, bolajon xuddi sovg'adek ko'rinadi.\nOyoqchalari yopiq, yon tomondan tugmalanadi, kiydirish oson.",
   "photos": [
-   "img/tu-sovga-slip.jpg"
+   "img/tu-sovga-slip.jpg",
+   "img/tu-org-sovga-2.jpg"
   ],
   "stock": {
    "9-12 oy": 1,
@@ -1049,9 +1051,11 @@
   "sizes": [
    "6-12 oy"
   ],
-  "desc": "Tu Baby original.",
+  "desc": "Tu Baby original.\nTu saytidan olingan rasmlarda butun to'plam ko'rsatilgan.",
   "photos": [
-   "img/tg-247-1.jpg"
+   "img/tg-247-1.jpg",
+   "img/tu-org-shapka-1.jpg",
+   "img/tu-org-shapka-2.jpg"
   ],
   "sold": false,
   "stock": {
@@ -1074,10 +1078,12 @@
   "sizes": [
    "9-12 oy"
   ],
-  "desc": "Tu Baby original.",
+  "desc": "Tu Baby original.\nTu saytidan olingan rasmlarda butun to'plam ko'rsatilgan.",
   "photos": [
    "img/tg-245-1.jpg",
-   "img/tg-245-2.jpg"
+   "img/tg-245-2.jpg",
+   "img/tu-org-bodipushti-1.jpg",
+   "img/tu-org-bodipushti-2.jpg"
   ],
   "sold": false
  },
@@ -1093,13 +1099,15 @@
   "sizes": [
    "2-3 yosh"
   ],
-  "desc": "Tu Baby original. Kofta va ishton komplekti.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.",
+  "desc": "Tu Baby original. Kofta va ishton komplekti.\nBir nechta rangi bor: rasmlardan tanlab, Telegramda yozing.\nTu saytidan olingan rasmlarda butun to'plam ko'rsatilgan.",
   "photos": [
    "img/tg-240-1.jpg",
    "img/tg-240-2.jpg",
    "img/tg-240-3.jpg",
    "img/tg-240-4.jpg",
-   "img/tg-240-5.jpg"
+   "img/tg-240-5.jpg",
+   "img/tu-org-pijama5-1.jpg",
+   "img/tu-org-pijama5-2.jpg"
   ],
   "sold": false
  },
@@ -1116,10 +1124,12 @@
   "sizes": [
    "2-3 yosh"
   ],
-  "desc": "Tu Baby original. Kofta va ishton komplekti.",
+  "desc": "Tu Baby original. Kofta va ishton komplekti.\nTu saytidan olingan rasmlarda butun to'plam ko'rsatilgan.",
   "photos": [
    "img/tg-238-1.jpg",
-   "img/tg-238-2.jpg"
+   "img/tg-238-2.jpg",
+   "img/tu-org-bantik-1.jpg",
+   "img/tu-org-bantik-2.jpg"
   ],
   "sold": false
  },
