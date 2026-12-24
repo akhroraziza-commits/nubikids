@@ -102,14 +102,19 @@
     "name": "To'q qizil",
     "photo": "img/tu-peter-rabbit-qizil.jpg",
     "price": 100000,
-    "soldSizes": []
+    "soldSizes": [
+     "6-9 oy"
+    ]
    },
    {
     "id": "gulli",
     "name": "Mayda gulli",
     "photo": "img/tu-peter-rabbit-gulli.jpg",
     "price": 100000,
-    "soldSizes": []
+    "soldSizes": [
+     "6-9 oy",
+     "9-12 oy"
+    ]
    }
   ]
  },
