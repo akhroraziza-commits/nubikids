@@ -118,7 +118,7 @@
     let size = p.sizes && p.sizes.length === 1 ? p.sizes[0] : null;
     const needSize = !p.soon && p.sizes && p.sizes.length > 0;
     const free = s => piece ? !pieceSold(piece, s) : setFree(p, s) && left(p, s) > 0;
-    // Yosh tugmasi shu yoshda kamida bitta donasi qolgan bo'lsa ochiq turadi.
+    // Shu yoshda kamida bitta donasi qolganmi. Tugagan yosh ham bosiladi, lekin kulrang va chizilgan turadi.
     const sizeOpen = s => pieces.length ? pieces.some(x => !pieceSold(x, s)) : left(p, s) > 0;
     // Tanlangan yoshda to'plam to'liq bo'lmasa, qolgan donasiga o'tadi. Tanlangan dona o'zi qoladi.
     const pickSize = s => {
@@ -126,8 +126,8 @@
       if (!piece && !free(s)) piece = pieces.find(x => x.price > 0 && !pieceSold(x, s)) || pieces.find(x => !pieceSold(x, s)) || piece;
     };
     if (size) pickSize(size);
-    // Tanlangan dona sotilganmi: rasmi kulrang, ustida "Sotildi" yozuvi turadi.
-    const isSold = () => !!piece && !p.soon && (size ? pieceSold(piece, size) : soldOut(p, piece));
+    // Tanlangan dona yoki yosh tugaganmi: rasmlar kulrang, ustida "Sotildi" yozuvi turadi.
+    const isSold = () => !p.soon && (size ? (piece ? pieceSold(piece, size) : !sizeOpen(size)) : !!piece && soldOut(p, piece));
     const shown = () => piece ? [piece.photo] : (p.photos || []);
     // off: "sold" — donasi sotilgan, "part" — to'plam bu yoshda to'liq emas.
     // Sotilgan donani ham bosib ko'rish mumkin; to'plam hech bir yoshda to'liq bo'lmasa bosilmaydi.
@@ -135,13 +135,13 @@
     const option = (pc, photo, name, price, off) => `<button data-pc="${esc(pc)}" aria-pressed="${(piece ? piece.id : "") === pc}" ${off ? `class="${off}"` : ""} ${buyable(pieceOf(p, pc)) ? "" : "disabled"}>
         <span class="pimg"><img src="${esc(photo)}" alt=""></span><b>${esc(name)}</b><small>${off === "sold" ? "SOTILDI" : off === "part" ? "To'liq emas" : p.soon ? "Tez kunda" : price ? som(price) : "—"}</small></button>`;
     const draw = () => {
-      if (!piece && size && !free(size)) size = null;
+      if (!piece && size && !free(size) && sizeOpen(size)) size = null;
       const sold = isSold();
       const price = piece ? piece.price : p.price;
       const noSize = needSize && !size;
       const any = needSize ? p.sizes.some(free) : free("");
       const blocked = p.sold || sold || !price || !any || noSize;
-      const label = sold ? (any ? "Bu o'lchami sotib bo'lingan" : "Sotib bo'lingan") : p.sold || !any ? (pieces.length ? "To'plam to'liq qolmagan, donasini tanlang" : "Sotib bo'lingan") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
+      const label = sold ? (any ? "Bu o'lchami sotuvda tugadi" : "Sotuvda tugadi") : p.sold || !any ? (pieces.length ? "To'plam to'liq qolmagan, donasini tanlang" : "Sotuvda tugadi") : !price ? "Rangini tanlang" : noSize ? "Avval o'lchamni tanlang" : "Savatga qo'shish";
       const photos = shown();
       $("pdBody").innerHTML = `
         ${topBar(true)}
@@ -151,12 +151,12 @@
           <h2>${esc(p.name)}${piece ? " — " + esc(piece.name) : ""}</h2>
           ${p.soon ? '<div class="price soon">Yo\'lda — tez kunda keladi</div>' : price ? `<div class="price">${som(price)}${!piece && p.old_price > p.price ? `<s>${som(p.old_price)}</s>` : ""}</div>` : ""}
           ${pieces.length ? `<div class="lbl">To'plam yoki donasini tanlang</div><div class="pieces">
-            ${p.soon || p.price ? option("", (p.photos || [])[0] || "", "To'plam", p.price, size && !setFree(p, size) ? "part" : "") : ""}
+            ${p.soon || p.price ? option("", (p.photos || [])[0] || "", "To'plam", p.price, size && !setFree(p, size) ? (sizeOpen(size) ? "part" : "sold") : "") : ""}
             ${pieces.map(x => option(x.id, x.photo, x.name, x.price, soldOut(p, x) || (size && pieceSold(x, size)) ? "sold" : "")).join("")}</div>
             ${p.pieceNote ? `<p class="desc" style="font-size:13px">${esc(p.pieceNote)}</p>` : ""}` : ""}
           ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
-          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${piece && pieceSold(piece, s) ? 'class="off"' : ""} ${sizeOpen(s) ? "" : "disabled"}>${esc(s)}</button>`).join("")}</div>` : ""}
-          ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta" id="addBtn" ${blocked ? "disabled" : ""}>${label}</button>`}
+          ${needSize ? `<div class="lbl">O'lchamni tanlang</div><div class="sz">${p.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === size}" ${(piece ? pieceSold(piece, s) : !sizeOpen(s)) ? 'class="off"' : ""}>${esc(s)}</button>`).join("")}</div>` : ""}
+          ${p.soon ? `${p.sizes && p.sizes.length ? `<p class="desc">O'lchamlar: ${esc(p.sizes.join(", "))}</p>` : ""}<button class="cta tg" id="askBtn">Telegram'da so'rash</button>` : `<button class="cta${sold ? " out" : ""}" id="addBtn" ${blocked ? "disabled" : ""}>${label}</button>`}
         </div></div>`;
     };
     draw();
@@ -169,7 +169,7 @@
       const pc = e.target.closest("[data-pc]");
       if (pc) {
         piece = pieceOf(p, pc.dataset.pc) || null;
-        if (needSize && !(size && (piece || free(size)))) {
+        if (needSize && !(size && (piece || free(size) || !sizeOpen(size)))) {
           const open = p.sizes.filter(free);
           // Yosh tanlangan bo'lsa bo'sh yoshga o'tadi; tanlanmagan bo'lsa faqat bitta yosh qolganda tanlaydi.
           size = size || open.length === 1 ? open[0] || null : null;
