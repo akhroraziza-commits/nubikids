@@ -156,7 +156,9 @@
       : `<b>Nimalar sotilganini tanlang 👇</b><div class="acts"><button data-a="cancel" data-id="${esc(p.id)}">Bekor qilish</button></div>`}</div>`;
   }
   function render() {
-    $("list").innerHTML = products.length ? products.map(p => `
+    // Boshqaruvda yo'ldagilar tepada, qolgani saytdagi tartibda.
+    const rows = [...products.filter(p => p.soon), ...products.filter(p => !p.soon)];
+    $("list").innerHTML = rows.length ? rows.map(p => `
       <div class="row">
         ${p.photos && p.photos[0] ? `<img class="th" src="${esc(p.photos[0])}" alt="">` : '<div class="th"></div>'}
         <div><b>${esc(p.name)}</b><small>${p.soon ? "YO'LDA" : som(p.price)}${nubiGone(p) ? " · HAMMASI SOTILDI" : ""}</small>
@@ -244,7 +246,9 @@
           soldQty = {};
           Object.keys(item.stock).forEach(v => soldQty[v] = nubiSizes(old).includes(v) ? soldOf(old, v) : 0);
         }
-        list[i] = { ...item, soldQty, sold: item.stock ? false : old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
+        const next = { ...item, soldQty, sold: item.stock ? false : old.sold, pieceNote: old.pieceNote, pieces: old.pieces && old.pieces.map(pc => ({ ...pc, price: pc.id in each ? each[pc.id] : pc.price })) };
+        // Yo'ldagi tovar kelganda saytning eng tepasiga chiqadi.
+        if (old.soon && !soon) { list.splice(i, 1); list.unshift(next); } else list[i] = next;
       }, (editId ? "tahrir: " : "yangi: ") + name);
       resetForm(); say("Tayyor. Saytda 1–2 daqiqada ko'rinadi.");
     } catch (err) { say(err.message); }
