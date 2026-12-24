@@ -12,7 +12,7 @@
   "sizes": [
    "3-6 oy"
   ],
-  "desc": "George original. Oyoqchalari yopiq, tugmachali slip: yurakchali, oq va pushti.\nSlip nabori (5 tasi): 130 000 so'm.\nDonasi: 45 000 so'm.",
+  "desc": "George original. Oyoqchalari yopiq, tugmachali sliplar: 2 ta oq, 2 ta pushti va 1 ta yurakchali.\nSlip nabori (5 tasi): 130 000 so'm.\nDonasi: 45 000 so'm.",
   "photos": [
    "img/george-slip-nabor.jpg",
    "img/george-slip-yurakchali.jpg",
@@ -31,14 +31,28 @@
    },
    {
     "id": "oq",
-    "name": "Oq",
+    "name": "Oq, 1-dona",
+    "photo": "img/george-slip-oq.jpg",
+    "price": 45000,
+    "soldSizes": []
+   },
+   {
+    "id": "oq2",
+    "name": "Oq, 2-dona",
     "photo": "img/george-slip-oq.jpg",
     "price": 45000,
     "soldSizes": []
    },
    {
     "id": "pushti",
-    "name": "Pushti",
+    "name": "Pushti, 1-dona",
+    "photo": "img/george-slip-pushti.jpg",
+    "price": 45000,
+    "soldSizes": []
+   },
+   {
+    "id": "pushti2",
+    "name": "Pushti, 2-dona",
     "photo": "img/george-slip-pushti.jpg",
     "price": 45000,
     "soldSizes": []
