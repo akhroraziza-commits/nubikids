@@ -103,7 +103,8 @@
     "photo": "img/tu-peter-rabbit-qizil.jpg",
     "price": 100000,
     "soldSizes": [
-     "6-9 oy"
+     "6-9 oy",
+     "12-18 oy"
     ]
    },
    {
@@ -113,7 +114,8 @@
     "price": 100000,
     "soldSizes": [
      "6-9 oy",
-     "9-12 oy"
+     "9-12 oy",
+     "12-18 oy"
     ]
    }
   ]
