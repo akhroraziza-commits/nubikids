@@ -21,12 +21,12 @@
    "img/pmxc27fyd-mxc27htj1.jpg"
   ],
   "sold": false,
-  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin.",
+  "pieceNote": "Dona rasmlari kompyuterda ishlangan, rangi va mayda detallari biroz farq qilishi mumkin.",
   "pieces": [
    {
     "id": "toqkok-yulduz",
     "name": "To'q ko'k yulduzli",
-    "photo": "img/tu-bodi-kok-toqkok-yulduz.jpg",
+    "photo": "img/tu-bodi-k2-toqkok-yulduz.jpg",
     "price": 35000,
     "soldSizes": [
      "9-12 oy"
@@ -35,7 +35,7 @@
    {
     "id": "sutrang",
     "name": "Sutrang",
-    "photo": "img/tu-bodi-kok-sutrang.jpg",
+    "photo": "img/tu-bodi-k2-sutrang.jpg",
     "price": 35000,
     "soldSizes": [
      "9-12 oy",
@@ -46,7 +46,7 @@
    {
     "id": "yolli",
     "name": "Ko'k yo'l-yo'l",
-    "photo": "img/tu-bodi-kok-yolli.jpg",
+    "photo": "img/tu-bodi-k2-yolli.jpg",
     "price": 35000,
     "soldSizes": [
      "9-12 oy"
@@ -55,7 +55,7 @@
    {
     "id": "toqkok",
     "name": "To'q ko'k",
-    "photo": "img/tu-bodi-kok-toqkok.jpg",
+    "photo": "img/tu-bodi-k2-toqkok.jpg",
     "price": 35000,
     "soldSizes": [
      "9-12 oy",
@@ -65,7 +65,7 @@
    {
     "id": "havorang-yulduz",
     "name": "Havorang yulduzli",
-    "photo": "img/tu-bodi-kok-havorang-yulduz.jpg",
+    "photo": "img/tu-bodi-k2-havorang-yulduz.jpg",
     "price": 35000,
     "soldSizes": [
      "9-12 oy",
