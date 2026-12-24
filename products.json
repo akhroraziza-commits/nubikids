@@ -1,5 +1,51 @@
 [
  {
+  "id": "pgeoslip5",
+  "name": "Slip nabori, 5 talik",
+  "price": 130000,
+  "brand": "George",
+  "category": "Chaqaloqlar",
+  "cats": [
+   "Chaqaloqlar",
+   "Qizlar"
+  ],
+  "sizes": [
+   "3-6 oy"
+  ],
+  "desc": "George original. Oyoqchalari yopiq, tugmachali slip: yurakchali, oq va pushti.\nSlip nabori (5 tasi): 130 000 so'm.\nDonasi: 45 000 so'm.",
+  "photos": [
+   "img/george-slip-nabor.jpg",
+   "img/george-slip-yurakchali.jpg",
+   "img/george-slip-oq.jpg",
+   "img/george-slip-pushti.jpg",
+   "img/george-slip-yaqin.jpg"
+  ],
+  "sold": false,
+  "pieces": [
+   {
+    "id": "yurakchali",
+    "name": "Oq, yurakchali",
+    "photo": "img/george-slip-yurakchali.jpg",
+    "price": 45000,
+    "soldSizes": []
+   },
+   {
+    "id": "oq",
+    "name": "Oq",
+    "photo": "img/george-slip-oq.jpg",
+    "price": 45000,
+    "soldSizes": []
+   },
+   {
+    "id": "pushti",
+    "name": "Pushti",
+    "photo": "img/george-slip-pushti.jpg",
+    "price": 45000,
+    "soldSizes": []
+   }
+  ]
+ },
+ {
   "id": "pmxlhf42a",
   "name": "Yakkashoxli paypoq (1 juft)",
   "price": 20000,
@@ -1893,7 +1939,7 @@
    {
     "id": "tulki",
     "name": "Pushti, tulkichali",
-    "photo": "img/tg-19-2.jpg",
+    "photo": "img/crt-bodi4-tulki.jpg",
     "price": 65000,
     "soldSizes": [
      "12-18 oy"
