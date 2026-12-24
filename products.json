@@ -141,19 +141,19 @@
    "img/tu-bodi-pushti.jpg"
   ],
   "sold": false,
-  "pieceNote": "Dona rasmlari to'plam suratidan tayyorlangan, rangi va detallari biroz farq qilishi mumkin.",
+  "pieceNote": "Dona rasmlari kompyuterda ishlangan, rangi va mayda detallari biroz farq qilishi mumkin.",
   "pieces": [
    {
     "id": "pushti-yolli",
     "name": "Pushti yo'l-yo'l",
-    "photo": "img/tu-bodi-pushti-pushti-yolli.jpg",
+    "photo": "img/tu-bodi-pk2-pushti-yolli.jpg",
     "price": 35000,
     "soldSizes": []
    },
    {
     "id": "oq",
     "name": "Oq",
-    "photo": "img/tu-bodi-pushti-oq.jpg",
+    "photo": "img/tu-bodi-pk2-oq.jpg",
     "price": 35000,
     "soldSizes": [
      "18-24 oy"
@@ -162,7 +162,7 @@
    {
     "id": "pushti",
     "name": "Pushti",
-    "photo": "img/tu-bodi-pushti-pushti.jpg",
+    "photo": "img/tu-bodi-pk2-pushti.jpg",
     "price": 35000,
     "soldSizes": [
      "18-24 oy"
@@ -171,14 +171,14 @@
    {
     "id": "kok",
     "name": "Ko'k",
-    "photo": "img/tu-bodi-pushti-kok.jpg",
+    "photo": "img/tu-bodi-pk2-kok.jpg",
     "price": 35000,
     "soldSizes": []
    },
    {
     "id": "kok-yolli",
     "name": "Ko'k yo'l-yo'l",
-    "photo": "img/tu-bodi-pushti-kok-yolli.jpg",
+    "photo": "img/tu-bodi-pk2-kok-yolli.jpg",
     "price": 35000,
     "soldSizes": []
    }
